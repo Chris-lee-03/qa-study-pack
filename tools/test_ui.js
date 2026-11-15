@@ -34,7 +34,7 @@ const SCRIPT = `(() => {
   out.kpSheetOpened = !!document.querySelector('.sheet') && document.body.textContent.includes('Java 基础语法');
   out.quizRendered = document.querySelectorAll('#kp-quiz .q').length;
 
-  // 5. 第一条视频小节拉到 50% → 这个知识点应该到 20%
+  // 5. 第一条视频小节拉到 50% → 视频不计分，知识点还是 0%
   const slider = document.querySelector('[data-respct="0"]');
   out.resBlocks = document.querySelectorAll('[data-respct]').length;
   slider.value = 50;
@@ -42,7 +42,7 @@ const SCRIPT = `(() => {
   out.videoSaved = (store().stages.s1.items[0].res['0'] || {}).pct === 50;
   out.afterVideo = itemProgress(store().stages.s1.items[0], CURRICULUM['s1:0']).pct;
 
-  // 6. 把测试题全部选对 → 40*0.5 + 30 = 50%
+  // 6. 把测试题全部选对 → 测试占 20%
   const quiz = CURRICULUM['s1:0'].quiz;
   quiz.forEach((item, qi) => {
     const el2 = document.querySelector('input[name="kp-q' + qi + '"][value="' + item.a + '"]');
@@ -54,17 +54,26 @@ const SCRIPT = `(() => {
   out.scoreShown = document.body.textContent.includes('得分 ' + quiz.length + '/' + quiz.length);
   out.afterQuiz = itemProgress(store().stages.s1.items[0], CURRICULUM['s1:0']).pct;
 
-  // 7. 实操勾上 → 80%，达到"过线"
+  // 7. 实操勾上 → 80%，但没勾复述还不算过线
   const practice = document.getElementById('kp-practice');
   practice.checked = true;
   practice.dispatchEvent(new Event('change', { bubbles: true }));
   out.practiceSaved = store().stages.s1.items[0].practice.done === true;
   out.afterPractice = itemProgress(store().stages.s1.items[0], CURRICULUM['s1:0']).pct;
+  out.doneBeforeRecall = itemProgress(store().stages.s1.items[0], CURRICULUM['s1:0']).done;
+
+  // 7b. 勾上「不看资料，我能独立做出来」→ 100%，算过线
+  const recall = document.getElementById('kp-recall');
+  recall.checked = true;
+  recall.dispatchEvent(new Event('change', { bubbles: true }));
+  out.recallSaved = store().stages.s1.items[0].recall === true;
+  out.afterRecall = itemProgress(store().stages.s1.items[0], CURRICULUM['s1:0']).pct;
+  out.doneAfterRecall = itemProgress(store().stages.s1.items[0], CURRICULUM['s1:0']).done;
   out.stagePct = stageProgress(PLAN.stages[0], store().stages.s1, curMapFn()).pct;
 
-  // 8. 关掉弹层，看那一行有没有显示 80%
+  // 8. 关掉弹层，看那一行有没有显示 100%
   document.querySelector('.sheet-mask [data-close]').click();
-  out.rowShowsPct = document.querySelector('[data-kp="s1:0"]').textContent.includes('80%');
+  out.rowShowsPct = document.querySelector('[data-kp="s1:0"]').textContent.includes('100%');
 
   // 9. 复盘：打开弹层 → 选「顺利」→ 保存
   [...document.querySelectorAll('.tab')].find((b) => b.textContent.includes('复盘')).click();
@@ -95,7 +104,7 @@ const SCRIPT = `(() => {
   out.bankAdvanced = document.body.textContent.includes('第 2/10 题');
 
   // 12. 其他
-  out.icsLen = buildIcs(todayKey(), '20:00', 65, '学习回合').length;
+  out.icsLen = buildIcs(todayKey(), '20:00', 90, '学习回合').length;
   out.docWidthEqualsViewport = document.documentElement.scrollWidth === document.documentElement.clientWidth;
   return JSON.stringify(out);
 })()`;
@@ -137,10 +146,11 @@ async function main() {
   const got = JSON.parse(res.result.value);
 
   const expect = {
-    timerbarShown: true, timerText: '25:00', roundCodeDone: true, badDay: true,
+    timerbarShown: true, timerText: '40:00', roundCodeDone: true, badDay: true,
     kpRowExists: true, kpSheetOpened: true, quizRendered: 5, resBlocks: 1,
-    videoSaved: true, afterVideo: 20, quizBest: 5, quizTotal: 5, scoreShown: true, afterQuiz: 50,
-    practiceSaved: true, afterPractice: 80, stagePct: 10, rowShowsPct: true,
+    videoSaved: true, afterVideo: 0, quizBest: 5, quizTotal: 5, scoreShown: true, afterQuiz: 20,
+    practiceSaved: true, afterPractice: 80, doneBeforeRecall: false,
+    recallSaved: true, afterRecall: 100, doneAfterRecall: true, stagePct: 11, rowShowsPct: true,
     sheetOpened: true, reviewSaved: true, appAdded: true, appRowShown: true,
     docWidthEqualsViewport: true,
     bankTabOpened: true, bankOptions: 4, bankRevealed: true, bankRecorded: true, bankAdvanced: true,

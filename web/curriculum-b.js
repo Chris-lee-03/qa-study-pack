@@ -8,7 +8,7 @@ Object.assign(CURRICULUM, {
   's3:0': {
     title: '软件测试基础（用例设计）',
     res: [
-      { k: 'video', tag: '必看', name: '软件测试基础：等价类 / 边界值 / 用例设计', search: '软件测试 测试用例 等价类 边界值 设计方法', est: 60, note: '只用来看方法，不用背理论' },
+      { k: 'video', tag: '必看', name: '软件测试基础：等价类 / 边界值 / 用例设计', search: '软件测试 测试用例 等价类 边界值 设计方法', est: 60, note: '只用来看方法，不用背理论', start: '搜到课程后从第一课正课内容开始，跳过导读和资料介绍' },
       { k: 'practice', tag: '练习', name: '给自己的登录接口写 10 条用例（下面实操就是这件事）' },
       { k: 'skip', tag: '跳过', name: '测试管理理论、CMMI、测试成熟度模型这些考试向内容' },
     ],
@@ -32,7 +32,7 @@ Object.assign(CURRICULUM, {
   's3:1': {
     title: 'TestNG（注解 / 断言 / 数据驱动）',
     res: [
-      { k: 'video', tag: '必看', name: '云朵拿铁_ TestNG 实战（前半部分，先跳过 Allure）', bv: 'BV1G38iz2ErT', est: 90 },
+      { k: 'video', tag: '必看', name: '云朵拿铁_ TestNG 实战（前半部分，先跳过 Allure）', bv: 'BV1G38iz2ErT', est: 90, start: '从第 2 集开始' },
       { k: 'doc', tag: '查阅', name: 'TestNG 官方文档', url: 'https://testng.org/doc/documentation-main.html' },
       { k: 'skip', tag: '跳过', name: '高级监听器、复杂分组策略（后期再补）' },
     ],
@@ -56,7 +56,7 @@ Object.assign(CURRICULUM, {
     title: 'Rest-Assured 接口自动化（核心）',
     res: [
       { k: 'doc', tag: '必看', name: 'Rest-Assured 官方文档（Usage 部分，代码优先）', url: 'https://rest-assured.io/' },
-      { k: 'video', tag: '查阅', name: 'B 站 Rest-Assured 实战课', search: 'Rest-Assured Java 接口自动化 实战', est: 480, note: '选 6-10 小时以内的实战向，别选长篇付费课' },
+      { k: 'video', tag: '查阅', name: 'B 站 Rest-Assured 实战课', search: 'Rest-Assured Java 接口自动化 实战', est: 480, note: '选 6-10 小时以内的实战向，别选长篇付费课', start: '搜到课程后从第一课正课内容开始，跳过导读和资料介绍' },
       { k: 'skip', tag: '跳过', name: 'Schema 高级校验、复杂 POJO 序列化框架（先用字符串 + jsonPath）' },
     ],
     quiz: [
@@ -78,9 +78,9 @@ Object.assign(CURRICULUM, {
   },
 
   's3:3': {
-    title: '抓包（Fiddler）',
+    title: '抓包（浏览器 DevTools + Postman）',
     res: [
-      { k: 'video', tag: '必看', name: 'Fiddler 接口测试实战入门', search: 'Fiddler 接口测试 实战 入门 修改请求 重放', est: 90 },
+      { k: 'video', tag: '必看', name: '浏览器 DevTools + Postman 抓包实战', search: '浏览器 DevTools 网络面板 抓包 修改请求 重放 Postman', est: 90, start: '搜到课程后从第一课正课内容开始，跳过导读和资料介绍' },
       { k: 'skip', tag: '跳过', name: 'HTTPS 抓包深度解密、证书底层原理、手机抓包全套折腾（需要时再看）' },
     ],
     quiz: [
@@ -101,7 +101,7 @@ Object.assign(CURRICULUM, {
   's3:4': {
     title: 'JMeter（接口基础）',
     res: [
-      { k: 'video', tag: '必看', name: 'JMeter 接口测试 + 断言 + 参数化', search: 'JMeter 接口测试 断言 参数化 聚合报告', est: 90 },
+      { k: 'video', tag: '必看', name: 'JMeter 接口测试 + 断言 + 参数化', search: 'JMeter 接口测试 断言 参数化 聚合报告', est: 90, start: '搜到课程后从第一课正课内容开始，跳过导读和资料介绍' },
       { k: 'skip', tag: '跳过', name: '1000 线程高并发调优、分布式压测、性能调优公式' },
     ],
     quiz: [
@@ -123,7 +123,7 @@ Object.assign(CURRICULUM, {
   's3:5': {
     title: 'Redis 基础',
     res: [
-      { k: 'video', tag: '必看', name: '尚硅谷 Redis 入门（只看前 3 集）', search: '尚硅谷 Redis 入门 基础', est: 60, note: '只学 set/get、过期时间、缓存是什么' },
+      { k: 'video', tag: '必看', name: '尚硅谷 Redis 入门（只看前 3 集）', search: '尚硅谷 Redis 入门 基础', est: 60, note: '只学 set/get、过期时间、缓存是什么', start: '搜到课程后从第一课正课内容开始，跳过导读和资料介绍' },
       { k: 'skip', tag: '跳过', name: '集群、持久化细节、哨兵、分布式锁实现' },
     ],
     quiz: [
@@ -144,7 +144,7 @@ Object.assign(CURRICULUM, {
   's3:6': {
     title: 'Linux 常用命令与查日志',
     res: [
-      { k: 'video', tag: '必看', name: 'Linux 常用命令速学（测试方向）', search: 'Linux 常用命令 速学 测试 查日志 grep tail', est: 60, note: '只要 cd/ls/cat/grep/tail/chmod 这些' },
+      { k: 'video', tag: '必看', name: 'Linux 常用命令速学（测试方向）', search: 'Linux 常用命令 速学 测试 查日志 grep tail', est: 60, note: '只要 cd/ls/cat/grep/tail/chmod 这些', start: '搜到课程后从第一课正课内容开始，跳过导读和资料介绍' },
       { k: 'skip', tag: '跳过', name: '运维、用户权限深度、shell 脚本高级、内核参数' },
     ],
     quiz: [
@@ -166,7 +166,7 @@ Object.assign(CURRICULUM, {
   's3:7': {
     title: 'Docker 打包跑起来',
     res: [
-      { k: 'video', tag: '必看', name: 'Docker 入门：打包 SpringBoot 镜像', search: 'Docker 入门 打包 SpringBoot 镜像 Dockerfile', est: 60, note: '只看 Dockerfile 和 run 那两节' },
+      { k: 'video', tag: '必看', name: 'Docker 入门：打包 SpringBoot 镜像', search: 'Docker 入门 打包 SpringBoot 镜像 Dockerfile', est: 60, note: '只看 Dockerfile 和 run 那两节；时间不够先砍', start: '搜到课程后从第一课正课内容开始，跳过导读和资料介绍' },
       { k: 'skip', tag: '跳过', name: 'K8s、Swarm、复杂编排、镜像分层优化' },
     ],
     quiz: [
@@ -184,7 +184,7 @@ Object.assign(CURRICULUM, {
     title: 'Allure 报告 + 脚本分层',
     res: [
       { k: 'doc', tag: '必看', name: 'Allure 官方文档（Reports 部分）', url: 'https://docs.qameta.io/allure/' },
-      { k: 'video', tag: '查阅', name: '云朵拿铁_ TestNG 实战（后半段：Allure 集成）', bv: 'BV1G38iz2ErT', est: 60 },
+      { k: 'video', tag: '查阅', name: '云朵拿铁_ TestNG 实战（后半段：Allure 集成）', bv: 'BV1G38iz2ErT', est: 60, start: '从第 4 集开始（推断：5 集标题都一样，如果第 4 集还是 TestNG 就继续往后找；视频总长 96.5 分钟）' },
       { k: 'skip', tag: '跳过', name: '过度设计框架（自研断言引擎、UI 封装层）' },
     ],
     quiz: [
@@ -205,6 +205,7 @@ Object.assign(CURRICULUM, {
 
   's3:9': {
     title: '一条命令跑完全套（mvn test）',
+    milestone: true, // 里程碑，不计分：做完就算完成，不进阶段平均分
     res: [
       { k: 'doc', tag: '必看', name: 'Maven Surefire 插件文档', url: 'https://maven.apache.org/surefire/maven-surefire-plugin/' },
       { k: 'doc', tag: '查阅', name: 'Maven 官方：构建生命周期', url: 'https://maven.apache.org/guides/introduction/introduction-to-the-lifecycle.html' },
@@ -224,10 +225,50 @@ Object.assign(CURRICULUM, {
     },
   },
 
+  's3:10': {
+    title: '测试理论',
+    res: [
+      { k: 'doc', tag: '必看', name: '测试理论速查：测试流程、黑盒方法、缺陷生命周期、怎么写 bug 单', note: '不用背大段理论，知道流程和术语，能写出一份合格的 bug 单就行', start: '搜到课程后从第一课正课内容开始，跳过导读和资料介绍' },
+      { k: 'practice', tag: '练习', name: '给核心项目里故意埋的 bug 写 bug 报告（见阶段 3 交付物）' },
+      { k: 'skip', tag: '跳过', name: '测试管理理论、CMMI、测试成熟度模型这些考试向内容' },
+    ],
+    check: [
+      '能说清测试流程：需求分析 → 用例设计 → 执行 → 缺陷跟踪 → 回归',
+      '知道黑盒方法：等价类、边界值、场景法、错误推测',
+      '知道缺陷生命周期：新建 → 指派 → 修复 → 回归验证 → 关闭',
+      '能写一份合格的 bug 单：标题、复现步骤、预期结果、实际结果、环境信息',
+    ],
+    practice: {
+      task: '写一份 bug 报告：标题 + 复现步骤 + 预期结果 + 实际结果 + 环境信息，针对一个真实复现过的 bug（比如核心项目里埋的 bug）。',
+      accept: [
+        '别人照着复现步骤能复现出来',
+        '标题一眼能看出问题',
+        '写清了环境信息（系统 / 浏览器 / 版本）',
+      ],
+    },
+  },
+
+  's3:11': {
+    title: 'UI 自动化入门',
+    res: [
+      { k: 'search', tag: '查阅', name: 'Selenium 或 Playwright 入门介绍', search: 'Selenium 入门教程 Java 或 Playwright 入门教程', est: 60, note: '只做入门介绍，知道能干什么、怎么跑起来就行', start: '搜到课程后从第一课正课内容开始，跳过导读和资料介绍' },
+      { k: 'skip', tag: '跳过', name: 'UI 自动化框架封装、Page Object 深度、复杂等待策略（时间不够先砍）' },
+    ],
+    check: [
+      '知道 Selenium / Playwright 是干什么的',
+      '能跑通一个打开浏览器、打开页面、断言标题的最小例子',
+      '能说清 UI 自动化和接口自动化的区别（为什么接口优先）',
+    ],
+    practice: {
+      task: '用 Selenium 或 Playwright 写一个最小例子：打开浏览器，打开任意网页，断言页面标题。',
+      accept: ['浏览器真的打开了', '标题断言通过', '能说清 UI 自动化为什么只做入门'],
+    },
+  },
+
   's4:0': {
     title: 'CI/CD 概念',
     res: [
-      { k: 'video', tag: '查阅', name: 'Jenkins / GitLab-CI 是干嘛的（懂概念即可）', search: 'Jenkins 入门 CI CD 是什么 流程', est: 30 },
+      { k: 'video', tag: '查阅', name: 'Jenkins / GitLab-CI 是干嘛的（懂概念即可）', search: 'Jenkins 入门 CI CD 是什么 流程', est: 30, start: '搜到课程后从第一课正课内容开始，跳过导读和资料介绍' },
       { k: 'skip', tag: '跳过', name: '本地完整搭建 Jenkins 集群、Pipeline 高级语法' },
     ],
     check: [
@@ -247,7 +288,7 @@ Object.assign(CURRICULUM, {
     ],
     check: [
       'Java 基础与集合、MySQL 索引与事务、HTTP、SpringBoot 基础、Redis 基础各能答 3 个问题',
-      'JVM 只背高频：内存区域、GC 概念（跳过调优细节）',
+      'JVM 只背 3–5 个高频考点，跳过源码深度解析',
       '计算机网络基础能说清 TCP 三次握手、HTTP 与 HTTPS 区别',
       '每个答案都能举一个自己项目里的例子',
     ],
@@ -267,17 +308,18 @@ Object.assign(CURRICULUM, {
   },
 
   's4:3': {
-    title: '算法刷题（80 题左右）',
+    title: '算法刷题（只做简单题）',
     res: [
       { k: 'practice', tag: '必看', name: '代码随想录：数组 → 链表 → 哈希表 → 字符串 → 栈与队列（按这个顺序刷）', url: 'https://programmercarl.com/' },
-      { k: 'practice', tag: '练习', name: 'LeetCode「Krahets 笔面试精选 88 题」', url: 'https://leetcode.cn/studyplan/selected-coding-interview/' },
-      { k: 'practice', tag: '练习', name: 'LeetCode Hot 100（简单 + 中等优先）', url: 'https://leetcode.cn/problem-list/2cktkvj/' },
-      { k: 'skip', tag: '跳过', name: '困难题、竞赛题、DP 高阶' },
+      { k: 'practice', tag: '练习', name: 'LeetCode「Krahets 笔面试精选 88 题」（只做其中的简单题）', url: 'https://leetcode.cn/studyplan/selected-coding-interview/' },
+      { k: 'practice', tag: '练习', name: 'LeetCode Hot 100（只挑简单题）', url: 'https://leetcode.cn/problem-list/2cktkvj/' },
+      { k: 'skip', tag: '跳过', name: '中等题、困难题、竞赛题、DP 高阶' },
     ],
     check: [
+      '每天 1–2 道简单题，坚持 2 周',
       '简单题能在 15 分钟内写完并一次通过',
-      '中等题 30 分钟内能写出可运行的解法（不要求最优）',
-      '累计刷够 80 题左右，其中 20 题是重复做过的',
+      '一道题先自己想 30 分钟，再看答案',
+      '按类型整理笔记（数组 / 链表 / 哈希表 / 字符串 / 栈与队列）',
     ],
   },
 

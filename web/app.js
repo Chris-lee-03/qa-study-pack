@@ -173,6 +173,7 @@ function renderToday() {
           <div class="round-label">${r.label}</div>
           <div class="round-hint">${r.hint}</div>
           <div class="round-meta">计划 ${r.minutes} 分钟${minutes ? ' · 实际 ' + minutes + ' 分钟' : ''}</div>
+          ${r.tasks ? `<div class="mini-block"><div class="mini-title">第一周 5 件小事</div>${r.tasks.map((t) => '<div class="mini-text">· ' + t + '</div>').join('')}</div>` : ''}
         </div>
       </div>
       <div class="round-actions">
@@ -190,7 +191,7 @@ function renderToday() {
 
   if (reviewDue(state)) {
     box.appendChild(el(`<div class="card alert">
-      <div class="card-title">该复盘了（每 4 周一次）</div>
+      <div class="card-title">该复盘了（每周一次）</div>
       <div class="card-sub">计划复盘日：${fmtCN(nextReviewDate(state))}</div>
       <button class="btn" id="goto-review">现在去复盘</button>
     </div>`));
@@ -206,7 +207,7 @@ function renderPlan() {
   box.appendChild(el(`<div class="card">
     <div class="card-title">总进度 ${p.pct}%</div>
     <div class="bar"><i style="width:${p.pct}%"></i></div>
-    <div class="card-sub">36 个知识点的平均完成度（视频 40% + 测试 30% + 实操 30%）</div>
+    <div class="card-sub">40 个知识点（39 个计分 + 1 个里程碑）的平均完成度（实操 60% + 测试 20% + 复述 20%，视频不计分）</div>
   </div>`));
 
   PLAN.stages.forEach((s) => {
@@ -219,7 +220,7 @@ function renderPlan() {
         <div class="stage-main">
           <div class="stage-name">${s.name}</div>
           <div class="bar small"><i style="width:${pr.pct}%"></i></div>
-          <div class="card-sub">${pr.done}/${pr.items} 个知识点过 80% · 进度 ${pr.pct}% · 计划不超过 ${s.weeks} 周${pr.finished ? ' · 已完成' : ''}</div>
+          <div class="card-sub">${pr.done}/${pr.items} 个知识点过了 · 进度 ${pr.pct}% · 计划不超过 ${s.weeks} 周${pr.finished ? ' · 已完成' : ''}</div>
         </div>
         <div class="chev">${open ? '▾' : '▸'}</div>
       </button>
@@ -297,7 +298,7 @@ function openReviewSheet() {
       </div>
     </div>`));
   });
-  body.appendChild(el('<div class="card"><div class="card-title small-title">备注</div><textarea id="review-note" rows="3" placeholder="哪个点最卡、下 4 周先修什么"></textarea></div>'));
+  body.appendChild(el('<div class="card"><div class="card-title small-title">备注</div><textarea id="review-note" rows="3" placeholder="哪个点最卡、下周先修什么"></textarea></div>'));
   openSheet('第 ' + ((state.reviews || []).length + 1) + ' 次复盘', body, [
     { label: '保存', primary: true, onClick: (close) => {
       const note = (document.getElementById('review-note') || {}).value || '';
@@ -331,6 +332,15 @@ function renderJobs() {
         <div class="ms-days">${d > 0 ? d + ' 天' : d === 0 ? '就是今天' : '已过 ' + (-d) + ' 天'}</div>
       </div>`;
     }).join('')}
+  </div>`));
+
+  box.appendChild(el(`<div class="card">
+    <div class="card-title">求职注意</div>
+    <div class="mini-text">· 学历靠项目/仓库顶：民办专升本有些公司会筛简历，多走内推，优先中小企业/外包/有测试开发团队的业务线；简历首页放 GitHub 项目 + bug 报告成果。</div>
+    <div class="mini-text">· 每天 1 道 LeetCode 简单题，八股代替不了手写代码。测开面试经常要求手写简单代码（字符串、数组、集合）。</div>
+    <div class="mini-text">· 选有代码量的岗位，纯手工测试的岗位以后很难转后端。面试时问：测试人员写代码占比多少、有没有自动化平台/工具团队、有没有人转过开发。</div>
+    <div class="mini-text">· 转后端要有时间表，不是“等我够强了再说”：0–3 个月学业务，3–9 个月写内部工具、读业务代码、给开发提修复 PR，约 1 年内部转岗或跳槽。</div>
+    <div class="mini-text">· 面试时别说“打算转后端”，说想往测试开发/质量工程方向发展。</div>
   </div>`));
 
   box.appendChild(el(`<div class="card">
@@ -680,7 +690,7 @@ document.addEventListener('click', (ev) => {
   if (t.id === 'new-review') { openReviewSheet(); return; }
   if (t.id === 'add-app') { openAppSheet(); return; }
   if (t.id === 'make-ics') {
-    const ics = buildIcs(today(), state.settings.remindAt, 65, '学习回合：打开 IDE 先敲代码');
+    const ics = buildIcs(today(), state.settings.remindAt, 90, '学习回合：打开 IDE 先敲代码');
     download('学习提醒.ics', ics, 'text/calendar');
     toast('已生成，用 iPhone 打开它就能加进日历');
     return;
@@ -828,7 +838,7 @@ function boot() {
     if (hhmm === state.settings.remindAt && 'Notification' in window && Notification.permission === 'granted') {
       if (sessionStorage.getItem('notified-' + today()) !== '1') {
         sessionStorage.setItem('notified-' + today(), '1');
-        new Notification('学习回合', { body: '打开 IDE，先敲 25 分钟代码' });
+        new Notification('学习回合', { body: '打开 IDE，先看视频跟着敲 40 分钟' });
       }
     }
   }, 30000);

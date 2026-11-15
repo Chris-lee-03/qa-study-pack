@@ -40,6 +40,7 @@ function resBlock(sid, idx, rec, r, i, totals) {
     return `<div class="res" data-resblock="${i}">
       <div class="res-head">${tag}<b>${r.name}</b></div>
       ${r.note ? `<div class="card-sub">${r.note}</div>` : ''}
+      ${r.start ? `<div class="card-sub">从哪集开始看：${r.start}</div>` : ''}
       <div class="card-sub">${r.est ? '约 ' + r.est + ' 分钟 · ' : ''}${r.bv ? 'BV ' + r.bv : r.url ? '外链文档' : '搜索结果页'}</div>
       <div class="row-between">
         <button class="btn small ghost" data-resopen="${i}">${r.bv ? '在 B 站打开' : '打开'}</button>
@@ -92,7 +93,7 @@ function openKpSheet(sid, idx) {
       <div class="card-title">① 资源（${res.length} 条）</div>
       <div class="card-sub">${vids.length ? '视频整体 ' + vp + '%' : ''}</div>
     </div>
-    ${vids.length > 1 ? `<div class="card-sub">下面每一条视频各记各的进度，视频这一项取它们的平均（占知识点 40%）</div>` : ''}
+    ${vids.length > 1 ? `<div class="card-sub">下面每一条视频各记各的进度，只作参考，不计分</div>` : ''}
     ${res.map((r, i) => resBlock(sid, idx, rec, r, i)).join('')}
   </div>`);
   body.appendChild(resCard);
@@ -143,12 +144,14 @@ function openKpSheet(sid, idx) {
     body.appendChild(card);
   }
 
+  const prog = itemProgress(rec, cur);
   body.appendChild(el(`<div class="card">
     <div class="row-between">
-      <div class="card-title">这个知识点的进度：${itemProgress(rec, cur).pct}%</div>
+      <div class="card-title">这个知识点的进度：${prog.pct}%${cur && cur.milestone ? '（里程碑，不计分）' : ''}</div>
       <label class="switch"><input type="checkbox" id="kp-manual" ${rec.manual ? 'checked' : ''}><span>直接算过</span></label>
     </div>
-    <div class="card-sub">视频 40%（多条视频取平均）+ 测试 30% + 实操 30%。到 80% 就算这个知识点过了。</div>
+    <div class="card-sub">${cur && cur.milestone ? '里程碑，不计分：实操做完就算完成。' : '实操 60% + 测试 20% + 复述 20%，视频只作参考、不计分。分数到 80% 并且勾了下面这句，才算这个知识点过了。'}</div>
+    ${cur && cur.milestone ? '' : `<label class="check"><input type="checkbox" id="kp-recall" ${rec.recall ? 'checked' : ''}><span>不看资料，我能独立做出来</span></label>`}
   </div>`));
 
   openSheet(cur && cur.title ? cur.title : stage.items[idx], body, [
@@ -270,6 +273,14 @@ function openKpSheet(sid, idx) {
     render();
     rerender();
   });
+  if ($('kp-recall')) {
+    $('kp-recall').addEventListener('change', (ev) => {
+      rec.recall = ev.target.checked;
+      save();
+      render();
+      rerender();
+    });
+  }
 }
 
 /* 今日页顶部的「继续学」 */
@@ -279,7 +290,8 @@ function nextKp() {
     for (let i = 0; i < s.items.length; i += 1) {
       const cur = curFor(s.id, i);
       const pr = itemProgress(st.items[i], cur);
-      if (!pr.pct || pr.pct < KP_DONE) {
+      if (!pr.scored) continue; // 里程碑不拦路
+      if (!pr.done) {
         return { sid: s.id, idx: i, item: s.items[i], cur: cur, pct: pr.pct, stage: s };
       }
     }

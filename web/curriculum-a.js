@@ -9,7 +9,7 @@ Object.assign(CURRICULUM, {
   's1:0': {
     title: 'Java 基础语法与数组',
     res: [
-      { k: 'video', tag: '必看', name: '尚硅谷宋红康 Java 入门：语法 + 数组', bv: 'BV1Kb411W75N', est: 60, note: '倍速，直接跳到语法和数组两章' },
+      { k: 'video', tag: '必看', name: '尚硅谷宋红康 Java 入门：语法 + 数组', bv: 'BV1Kb411W75N', est: 60, note: '倍速，直接跳到语法和数组两章', start: '从第 031 集 HelloWorld 开始（001–030 集是计算机基础理论，可跳过；装 JDK 看 028–030 集）；基础语法加数组共 170 多集；实操要先学到 Scanner（092、093 集）、for 循环（106–112 集）、一维数组（138–141 集）' },
       { k: 'doc', tag: '查阅', name: '廖雪峰 Java 教程（语法速查）', url: 'https://www.liaoxuefeng.com/wiki/1252599548343744' },
       { k: 'skip', tag: '跳过', name: 'GUI、网络编程、反射深度、NIO、完整 Java8 新特性（Lambda 了解即可）' },
     ],
@@ -25,6 +25,7 @@ Object.assign(CURRICULUM, {
       accept: [
         '能编译运行，输入任意 5 个数都能出结果',
         '输入 3 5 1 9 2，最大 9、最小 1、平均 4.00',
+        '保留两位小数用 System.out.printf("%.2f", 平均值)，课程里没有专门讲这一集，卡住了查廖雪峰',
         '代码提交到 Gitee，README 写清怎么运行',
       ],
     },
@@ -33,7 +34,7 @@ Object.assign(CURRICULUM, {
   's1:1': {
     title: '面向对象（封装/继承/多态/抽象/接口）',
     res: [
-      { k: 'video', tag: '必看', name: '尚硅谷 Java 入门：面向对象章节', bv: 'BV1Kb411W75N', est: 90, note: '同一个视频，跳到面向对象那一章；这一章要多敲几遍' },
+      { k: 'video', tag: '必看', name: '尚硅谷 Java 入门：面向对象章节', bv: 'BV1Kb411W75N', est: 90, note: '同一个视频，跳到面向对象那一章；这一章要多敲几遍', start: '从第 175 集开始' },
       { k: 'doc', tag: '查阅', name: '廖雪峰 Java 教程：面向对象', url: 'https://www.liaoxuefeng.com/wiki/1252599548343744' },
     ],
     quiz: [
@@ -57,7 +58,7 @@ Object.assign(CURRICULUM, {
   's1:2': {
     title: '集合框架（ArrayList / HashMap 重点）',
     res: [
-      { k: 'video', tag: '必看', name: '尚硅谷 Java 入门：集合章节（List / Map）', bv: 'BV1Kb411W75N', est: 120, note: '同一视频跳集合章；ArrayList 和 HashMap 各看两遍' },
+      { k: 'video', tag: '必看', name: '尚硅谷 Java 入门：集合章节（List / Map）', bv: 'BV1Kb411W75N', est: 120, note: '同一视频跳集合章；ArrayList 和 HashMap 各看两遍', start: '从第 513 集开始' },
       { k: 'doc', tag: '查阅', name: '廖雪峰 Java：集合', url: 'https://www.liaoxuefeng.com/wiki/1252599548343744' },
     ],
     quiz: [
@@ -82,7 +83,7 @@ Object.assign(CURRICULUM, {
   's1:3': {
     title: '异常处理与常用类',
     res: [
-      { k: 'video', tag: '必看', name: '尚硅谷 Java 入门：异常 + 常用类章节', bv: 'BV1Kb411W75N', est: 60, note: '同一视频跳异常章；String、包装类、日期类扫一遍就行' },
+      { k: 'video', tag: '必看', name: '尚硅谷 Java 入门：异常 + 常用类章节', bv: 'BV1Kb411W75N', est: 60, note: '同一视频跳异常章；String、包装类、日期类扫一遍就行', start: '从第 369 集开始' },
       { k: 'doc', tag: '查阅', name: '廖雪峰 Java：异常', url: 'https://www.liaoxuefeng.com/wiki/1252599548343744' },
     ],
     quiz: [
@@ -105,7 +106,7 @@ Object.assign(CURRICULUM, {
   's1:4': {
     title: 'IO（简单了解）',
     res: [
-      { k: 'video', tag: '必看', name: '尚硅谷 Java 入门：IO 流（只看到缓冲流）', bv: 'BV1Kb411W75N', est: 45, note: '看完 FileReader/BufferedReader 就够了' },
+      { k: 'video', tag: '必看', name: '尚硅谷 Java 入门：IO 流（只看到缓冲流）', bv: 'BV1Kb411W75N', est: 45, note: '看完 FileReader/BufferedReader 就够了', start: '从第 413 集开始' },
       { k: 'skip', tag: '跳过', name: 'NIO、Netty、序列化框架、文件锁' },
     ],
     quiz: [
@@ -122,13 +123,17 @@ Object.assign(CURRICULUM, {
   's1:5': {
     title: '多线程（只学基础使用）',
     res: [
-      { k: 'video', tag: '必看', name: '尚硅谷 Java 入门：多线程基础（Thread / Runnable / sleep）', bv: 'BV1Kb411W75N', est: 45, note: '只看基础那几集' },
+      { k: 'video', tag: '必看', name: '尚硅谷 Java 入门：多线程基础（Thread / Runnable / sleep）', bv: 'BV1Kb411W75N', est: 45, note: '只看基础那几集', start: '从第 583 集开始' },
       { k: 'skip', tag: '跳过', name: 'JUC 全套、AQS、锁源码、线程池源码、并发容器' },
     ],
     quiz: [
       { q: '启动一个新线程应该调用哪个方法？', o: ['run()', 'start()', 'exec()', 'begin()'], a: 1, why: '调用 run() 只是普通方法调用，还在当前线程里跑。' },
       { q: 'Thread.sleep(1000) 会让当前线程？', o: ['结束', '暂停约 1 秒，让出 CPU', '变成守护线程', '锁住对象'], a: 1, why: 'sleep 只是暂停，醒来继续执行。' },
       { q: '两个线程同时对同一个 int 变量 i++，结果可能偏小，原因是？', o: ['CPU 坏了', 'i++ 不是原子操作，读-改-写可能交错', 'int 太小', '必须用 long'], a: 1, why: '这是竞态条件，本阶段知道有这回事即可。' },
+      { q: 'synchronized 关键字的作用是什么？', o: ['给方法或代码块加锁，同一时间只允许一个线程进入', '让线程休眠', '提高程序运行速度', '让变量立刻对所有线程可见'], a: 0, why: 'synchronized 保证同一时间只有一个线程执行被锁的代码块，防止多个线程同时改共享数据。' },
+      { q: 'volatile 关键字的作用是什么？', o: ['保证变量的可见性，修改后其他线程能立即看到', '保证操作的原子性', '给变量加锁', '让变量变成常量'], a: 0, why: 'volatile 保证一个线程修改变量后，其他线程立刻能看到新值，但不保证复合操作的原子性。' },
+      { q: '线程池的作用是什么？', o: ['复用线程，减少频繁创建和销毁线程的开销', '让程序只用一个线程', '加快单个线程的执行速度', '替代 synchronized'], a: 0, why: '线程池提前创建一批线程复用，避免每次任务都创建、销毁线程的开销。' },
+      { q: 'join() 方法的作用是什么？', o: ['等待该线程执行完，当前线程才继续', '立即结束该线程', '让线程休眠指定时间', '启动线程池'], a: 0, why: 't.join() 会让当前线程等 t 执行完再往下走，常用于主线程等子线程跑完。' },
     ],
     practice: {
       task: '开两个线程各打印 1 到 5，观察输出顺序。',
@@ -144,7 +149,7 @@ Object.assign(CURRICULUM, {
     title: 'Git',
     res: [
       { k: 'doc', tag: '必看', name: '廖雪峰 Git 教程（主文档）', url: 'https://www.liaoxuefeng.com/wiki/896043488296544' },
-      { k: 'video', tag: '查阅', name: '尚硅谷 Git 入门', search: '尚硅谷 Git 入门 教程', est: 120, note: '只看前 2 小时：init/add/commit/push/简单分支' },
+      { k: 'video', tag: '查阅', name: '尚硅谷 Git 入门', search: '尚硅谷 Git 入门 教程', est: 120, note: '只看前 2 小时：init/add/commit/push/简单分支', start: '搜到课程后从第一课正课内容开始，跳过导读和资料介绍' },
       { k: 'skip', tag: '跳过', name: 'Git Flow 复杂分支模型、rebase 高阶、submodule、hook 脚本' },
     ],
     quiz: [
@@ -165,7 +170,7 @@ Object.assign(CURRICULUM, {
   's1:7': {
     title: 'Maven',
     res: [
-      { k: 'video', tag: '必看', name: '尚硅谷 Maven 基础', search: '尚硅谷 Maven 基础 教程', est: 60 },
+      { k: 'video', tag: '必看', name: '尚硅谷 Maven 基础', search: '尚硅谷 Maven 基础 教程', est: 60, start: '搜到课程后从第一课正课内容开始，跳过导读和资料介绍' },
       { k: 'doc', tag: '查阅', name: 'how2j Maven 速查', url: 'https://how2j.cn/k/maven/maven-tutorial/1088.html' },
       { k: 'skip', tag: '跳过', name: '自定义插件开发、私服搭建、多模块聚合深度配置' },
     ],
@@ -181,10 +186,28 @@ Object.assign(CURRICULUM, {
     },
   },
 
+  's1:8': {
+    title: '简历初版',
+    res: [
+      { k: 'doc', tag: '必看', name: '简历写作要点：一页纸、写项目不写课程、每个项目写清技术栈和结果', note: '先写一版，不用完美，12 月 20 日前完成初稿' },
+      { k: 'skip', tag: '跳过', name: '花里胡哨的模板、写满两页、堆砌课程名' },
+    ],
+    check: [
+      '一页纸，不超过一页',
+      '写了 2–3 个项目（学生信息管理、图书管理后端、接口自动化），每个项目写清技术栈和做了什么',
+      '技能栏只写真的会用的（Java / MySQL / SpringBoot / 接口自动化）',
+      '12 月 20 日前完成初稿',
+    ],
+    practice: {
+      task: '按上面清单写一版简历，导出 PDF。',
+      accept: ['一页纸 PDF', '项目部分能说清每个项目做了什么、用了什么技术', '找同学或老师看一遍，改一版'],
+    },
+  },
+
   's2:0': {
     title: 'MySQL 基础与多表查询',
     res: [
-      { k: 'video', tag: '必看', name: '尚硅谷 MySQL 基础（建表 / DML / 多表查询 / 索引概念 / 事务）', bv: 'BV12b411K7Zu', est: 180, note: '倍速跳着看：建表 → 增删改查 → 多表 join → 事务与隔离级别' },
+      { k: 'video', tag: '必看', name: '尚硅谷 MySQL 基础（建表 / DML / 多表查询 / 索引概念 / 事务）', bv: 'BV12b411K7Zu', est: 180, note: '倍速跳着看：建表 → 增删改查 → 多表 join → 事务与隔离级别', start: '从第 003 集开始（装数据库看 007、009、010 集）' },
       { k: 'practice', tag: '练习', name: 'SQLBolt：在线练 SQL（交互式，一节一节做）', url: 'https://sqlbolt.com/' },
       { k: 'doc', tag: '查阅', name: '菜鸟教程 MySQL（语法速查）', url: 'https://www.runoob.com/mysql/mysql-tutorial.html' },
       { k: 'skip', tag: '跳过', name: '主从复制、分库分表、存储过程、深度调优、MVCC 源码' },
@@ -234,7 +257,7 @@ Object.assign(CURRICULUM, {
   's2:2': {
     title: 'SpringBoot 写接口',
     res: [
-      { k: 'video', tag: '必看', name: '黑马程序员 SpringBoot2 全套（只做图书管理案例）', bv: 'BV19K4y1L7MT', est: 180, note: '别从头看到尾，跟着写一版就够' },
+      { k: 'video', tag: '必看', name: '黑马程序员 SpringBoot2 全套（只做图书管理案例）', bv: 'BV19K4y1L7MT', est: 180, note: '别从头看到尾，跟着写一版就够', start: '从第 5 集开始' },
       { k: 'doc', tag: '查阅', name: 'SpringBoot 官方指南', url: 'https://spring.io/guides' },
       { k: 'skip', tag: '跳过', name: 'Spring 源码、自动装配深度原理、安全框架、全局异常（后期再加）' },
     ],
@@ -254,7 +277,7 @@ Object.assign(CURRICULUM, {
   's2:3': {
     title: 'MyBatis 做 CRUD',
     res: [
-      { k: 'video', tag: '必看', name: '黑马 SpringBoot2：MyBatis / Mapper 部分', bv: 'BV19K4y1L7MT', est: 90, note: '同一个视频，跳到 MyBatis 整合那几集' },
+      { k: 'video', tag: '必看', name: '黑马 SpringBoot2：MyBatis / Mapper 部分', bv: 'BV19K4y1L7MT', est: 90, note: '同一个视频，跳到 MyBatis 整合那几集', start: '从第 63 集开始（第 60 集是数据库连接基础）' },
       { k: 'doc', tag: '查阅', name: 'MyBatis 官方中文文档', url: 'https://mybatis.org/mybatis-3/zh/index.html' },
     ],
     quiz: [
@@ -286,6 +309,25 @@ Object.assign(CURRICULUM, {
     practice: {
       task: '建一个 Collection，放 5 个接口请求 + 2 条断言 + 1 个环境变量，用 Runner 一次跑完。',
       accept: ['5 个请求里有 1 个用到了环境变量', '断言至少有状态码和某个字段值两条', '把 Runner 的结果（全绿）贴出来'],
+    },
+  },
+
+  's2:5': {
+    title: 'SQL 多表查询与数据校验',
+    res: [
+      { k: 'video', tag: '必看', name: '尚硅谷 MySQL 基础：多表查询章节', bv: 'BV12b411K7Zu', note: '同一视频跳多表查询那几集', start: '从第 069 集开始（连接查询 069–086 集，分页查询 095 集）' },
+      { k: 'practice', tag: '练习', name: 'SQLBolt：多表查询练习', url: 'https://sqlbolt.com/' },
+      { k: 'skip', tag: '跳过', name: '存储过程、触发器、深度调优' },
+    ],
+    check: [
+      '能写 inner join / left join，知道两者的区别',
+      '能写 GROUP BY + HAVING 的聚合查询',
+      '能写子查询（比如查出订单金额最大的用户）',
+      '接口返回数据后，能用 SQL 直接查库校验数据真的写进去了',
+    ],
+    practice: {
+      task: '针对图书管理后端：新增一本图书后，用 SQL 查库确认数据真的写进去了；再写一条多表联查，查出每本书的借阅次数。',
+      accept: ['SQL 校验步骤写进用例或 README', '多表联查能跑出结果', '能说清 left join 和 inner join 在这里的区别'],
     },
   },
 

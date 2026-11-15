@@ -8,64 +8,69 @@ const PLAN = {
     '单次学习 20-30 分钟就休息，回合之间彻底离开屏幕',
     '优先敲代码，拒绝长时间刷视频',
     '状态差的日子：敲 15 分钟代码也算当日完成，不彻底躺平',
-    '每 4 周复盘一次，超时按 80% 标准放过',
-    '投递不排在最后：2027-02-01 起边学边投',
+    '每周复盘一次，每周留 1 个缓冲日；周末用 2–3 小时整块时间做项目',
+    '投递不排在最后：第 50 天（2027-01-04）先投小公司 / 日常实习，2 月 1 日第二批',
   ],
   daily: {
     rounds: [
-      { id: 'code', label: '回合① 敲代码', hint: '写 demo / 脚本 / 项目，最重要，优先保证', minutes: 25 },
+      { id: 'code', label: '回合① 看视频 + 跟着敲', hint: '视频写什么就敲什么，跑通了再改个数值试试；最重要，优先保证', minutes: 40 },
       { id: 'doc', label: '回合② 看文档', hint: '官方文档优先，少看长视频', minutes: 20 },
-      { id: 'quiz', label: '回合③ 八股 + 算法', hint: '八股 10 分钟 + LeetCode 1 题', minutes: 20 },
+      { id: 'quiz', label: '回合③ 八股 + 算法', hint: '八股 10 分钟 + LeetCode 1 题（只做简单题）', minutes: 20 },
+      { id: 'test', label: '回合④ 测试核心', hint: '从第 1 周开始，每天一件小事，轮换用例设计 / HTTP / SQL / Linux / Postman', minutes: 10, tasks: ['第 1 天 用例设计：给登录接口写 3 条用例（账号密码都对→登录成功；密码错→提示密码错误；用户名空着→提示用户名不能为空），写备忘录里就行', '第 2 天 HTTP：按 F12 打开浏览器开发者工具，切到“网络”，刷新任意网页，看一条请求的状态码是 200 还是 404', '第 3 天 SQL：打开 sqlbolt.com 做第 1 课，写一条 SELECT 查询', '第 4 天 Linux：打开电脑终端，敲 pwd、ls、cd 这 3 条命令看看结果', '第 5 天 Postman：打开 Postman，对 https://jsonplaceholder.typicode.com/posts/1 发一个 GET 请求，看返回的 JSON 和状态码 200'] },
     ],
     badDayMinutes: 15,
     badDayRule: '状态极差的日子只完成回合①的 15 分钟，也算今天完成',
   },
   stages: [
     {
-      id: 's1', no: 1, name: 'JavaSE 基础 + Git + Maven', weeks: 6,
+      id: 's1', no: 1, name: 'JavaSE 基础 + Git + Maven', weeks: 4,
       items: [
         'Java 基础语法：变量、分支、循环、数组',
         '面向对象：类与对象、封装、继承、多态、抽象类、接口',
         '集合框架：ArrayList、LinkedList、HashMap、HashSet（重点）',
         '异常处理 try-catch-finally',
         'IO 简单了解，不深挖 NIO',
-        '多线程只学基础使用',
+        '多线程只学基础使用（重点：测开 / 后端共用八股）',
         'Git：init / add / commit / push / 简单分支，代码传 Gitee',
         'Maven：看懂 pom.xml、引入依赖、刷新依赖',
+        '简历初版：先写一版，一页纸，12 月 20 日前完成',
       ],
-      skip: ['JVM 底层', '并发锁 / JUC 源码', '高级 IO'],
+      skip: ['JVM 底层', '并发锁 / JUC 源码', '高级 IO', 'GUI / Swing / NIO'],
       deliverable: '学生信息管理控制台项目（增删改查），托管到 Gitee',
       pass: '能独立写类、用集合完成增删改查、把代码提交到 Gitee',
     },
     {
-      id: 's2', no: 2, name: 'MySQL + HTTP + SpringBoot + MyBatis（压缩版）', weeks: 4,
+      id: 's2', no: 2, name: 'MySQL + HTTP + SpringBoot + MyBatis（压缩版）', weeks: 3,
       items: [
         'MySQL：建表、增删改查、多表 join 查询',
         'HTTP：GET/POST、请求头响应头、状态码、JSON 请求体',
         'SpringBoot：快速搭项目、Controller 开发接口、收发 JSON',
         'MyBatis：Mapper 编写，实现数据库 CRUD',
         'Postman 调通自己写的每一个接口',
+        'SQL 多表查询与数据校验：多表联查 + 数据校验（面试高频）',
       ],
       skip: ['索引 / 事务 / 隔离级别（挪到阶段 4 当八股背）', 'MySQL 底层调优', 'MVCC 源码', '复杂存储过程'],
-      deliverable: '图书管理后端接口：新增、查询、修改、删除，Postman 可调用，数据落 MySQL',
+      deliverable: '图书管理后端接口：新增、查询、修改、删除——必须自己写，带参数校验、统一返回格式、全局异常处理；Postman 可调用，数据落 MySQL。深内容（Spring 原理 / 事务 / 并发 / 设计模式）留到入职后；时间不够先从阶段 3 砍，绝不挤阶段 2',
       pass: '自己写的接口 Postman 调通，数据库数据正确变更',
     },
     {
-      id: 's3', no: 3, name: '接口自动化核心技术栈', weeks: 8,
+      id: 's3', no: 3, name: '接口自动化核心技术栈', weeks: 4,
       items: [
         '测试基础：测试用例、等价类、边界值、场景法、缺陷报告（看懂即可）',
         'TestNG：断言、分组、依赖、参数化、testng.xml（JUnit5 只了解差异）',
         'Rest-Assured：GET/POST、传参、JSON 解析、响应断言、JWT 鉴权场景',
-        '抓包：Fiddler 或 Charles，练到能改请求参数、复现一次 bug（3 天）',
+        '抓包：浏览器 DevTools + Postman，练到能改请求参数、复现一次 bug',
         'JMeter 入门：线程组 + HTTP 请求 + 断言 + 聚合报告 + CSV 参数化（5 天）',
-        'Redis 基础：set/get、理解缓存，不搞高级特性',
+        'Redis 只学基础：set/get、理解缓存，不搞高级特性',
         'Linux：grep / tail -f / awk 查日志，启停服务',
-        'Docker：只学把 SpringBoot 打成镜像并跑起来',
+        'Docker 入门：只学把 SpringBoot 打成镜像并跑起来，时间不够先砍',
         'Allure 或 ExtentReports 出报告 + log4j2 日志 + 多环境配置',
-        '一条命令 mvn test 跑完全套并出报告',
+        '一条命令 mvn test 跑完全套并出报告（里程碑，不计分）',
+        '测试理论：测试流程、黑盒方法、缺陷生命周期、怎么写 bug 单',
+        'UI 自动化入门：Selenium 或 Playwright 入门介绍（只做入门）',
       ],
-      skip: ['Selenium UI 自动化', '高级压测', 'K8s', '复杂 Docker 编排'],
-      deliverable: '针对阶段 2 的图书管理接口写一整套自动化脚本：正常场景 + 异常入参 + JWT，可批量执行出报告，Gitee 开源',
+      skip: ['Selenium UI 自动化（只做入门介绍）', '高级压测', 'K8s', '复杂 Docker 编排'],
+      deliverable: '针对阶段 2 的图书管理接口写一整套自动化脚本：正常场景 + 异常入参 + JWT，可批量执行出报告，Gitee 开源。最核心的实操：先按接口文档写用例表（等价类 / 边界值）→ Rest-Assured + TestNG 分层 → SQL 校验数据库写入 → 一条命令跑完 → Allure 报告 → 接 CI → 故意埋 5–10 个 bug 验证用例能抓住它们，写成 bug 报告',
       pass: '新增一个业务接口，能独立配套写出自动化脚本',
     },
     {
@@ -73,8 +78,8 @@ const PLAN = {
       items: [
         'CI/CD 概念：Jenkins / GitLab-CI 是做什么的，懂概念即可',
         '八股：Java 基础与集合、MySQL 索引事务、HTTP、SpringBoot、Redis',
-        'JVM 只背高频考点，跳过源码深度解析',
-        'LeetCode：简单为主 + 部分中等，累计 60-80 题即可（别为刷满停项目）',
+        'JVM 只背 3–5 个高频考点，跳过源码深度解析',
+        'LeetCode 只做简单题，每天 1–2 道，坚持 2 周（别为刷满停项目）',
         '项目复盘：整理两个项目的踩坑与 bug 排查过程，准备口述素材',
         '简历初版 + Gitee 仓库清理 + README 写清怎么跑',
       ],
@@ -99,25 +104,27 @@ const PLAN = {
     },
   ],
   milestones: [
-    { date: '2027-01-15', label: '简历第一版写完', kind: 'check' },
-    { date: '2027-02-01', label: '开始投递（不管学没学完）', kind: 'hard' },
+    { date: '2026-12-20', label: '简历初稿完成', kind: 'check' },
+    { date: '2027-01-04', label: '第一批投递：小公司 / 日常实习', kind: 'hard' },
+    { date: '2027-02-01', label: '第二批投递（春招）', kind: 'hard' },
     { date: '2027-03-31', label: '还没 offer → 降到功能测试 / 外包 / 甲方实习', kind: 'stop' },
     { date: '2027-05-31', label: '还没有 offer → 同时启动第二条路（考公 / 事业单位 / 国企）', kind: 'stop' },
   ],
   review: {
-    everyWeeks: 4,
+    everyWeeks: 1,
     questions: [
       '能独立写出简单的 CRUD 后端接口吗？',
       '能写自动化脚本完成接口调用和断言吗？',
       'Git 提交、Maven 依赖、MySQL 基础操作熟练吗？',
-      '这 4 周投了几家？聊了几个在职的人？',
-      '这 4 周实际学了几个小时？和计划的差距在哪？',
+      '这周投了几家？聊了几个在职的人？',
+      '这周实际学了几个小时？和计划的差距在哪？',
     ],
     levels: ['吃力', '一般', '顺利'],
     stopLoss: '连续两次复盘都很吃力：放弃完整测开目标，收缩到接口自动化，求职瞄准自动化测试岗，先拿到垂直实习',
     neverLearn: ['JUC 高级锁、JVM 调优源码', 'Spring 源码深度解析', 'Docker / K8s 复杂运维', '深度性能压测', 'Selenium UI 自动化'],
   },
   applications: {
+    startDate: '2027-01-04',
     statuses: ['想投', '已投', '笔试', '一面', '二面', 'HR', 'offer', '挂了'],
     channels: ['内推', 'BOSS直聘', '实习僧', '牛客', '官网', '学校就业网', '其他'],
     layers: [
@@ -169,7 +176,7 @@ function fmtCN(key) {
 /* ---------------- 打卡与连击 ---------------- */
 
 function emptyDay() {
-  return { rounds: { code: false, doc: false, quiz: false }, badDay: false, note: '', secs: {} };
+  return { rounds: { code: false, doc: false, quiz: false, test: false }, badDay: false, note: '', secs: {} };
 }
 
 /** 这一天算不算完成：状态差的日子只要敲了代码就算。 */
@@ -177,13 +184,13 @@ function dayDone(day) {
   if (!day) return false;
   const r = day.rounds || {};
   if (day.badDay) return !!r.code;
-  return !!(r.code && r.doc && r.quiz);
+  return !!(r.code && r.doc && r.quiz && r.test);
 }
 
 function doneCount(day) {
   if (!day) return 0;
   const r = day.rounds || {};
-  return (r.code ? 1 : 0) + (r.doc ? 1 : 0) + (r.quiz ? 1 : 0);
+  return (r.code ? 1 : 0) + (r.doc ? 1 : 0) + (r.quiz ? 1 : 0) + (r.test ? 1 : 0);
 }
 
 /** 连击天数：今天没完成就从昨天往前数。 */
@@ -212,7 +219,7 @@ function weekStats(days, today) {
   return { done, minutes };
 }
 
-/* ---------------- 单个知识点的进度：视频 40% + 测试 30% + 实操 30% ---------------- */
+/* ---------------- 单个知识点的进度：实操 60% + 测试 20% + 复述 20%，视频不计分 ---------------- */
 
 function emptyItem(est) {
   return {
@@ -222,6 +229,7 @@ function emptyItem(est) {
     check: [],
     practice: { done: false, note: '' },
     manual: false,
+    recall: false,                             // 不看资料能独立做出来：过了的硬门槛
   };
 }
 
@@ -259,6 +267,7 @@ function normalizeItem(rec, cur) {
   const p = rec.practice && typeof rec.practice === 'object' ? rec.practice : {};
   it.practice = { done: !!p.done, note: typeof p.note === 'string' ? p.note : '' };
   it.manual = !!rec.manual;
+  it.recall = !!rec.recall;
   return it;
 }
 
@@ -276,27 +285,35 @@ function videoPct(rec, cur) {
   return Math.round(sum / list.length);
 }
 
-/** 一个知识点当前的完成度，附带三段各自的百分比，方便在界面里拆开显示。 */
+/** 一个知识点当前的完成度，附带各段各自的百分比，方便在界面里拆开显示。
+ * 计分：实操 60% + 测试 20% + 复述 20%，视频只做参考、不计分。
+ * 过了的硬门槛：分数到 80% 并且勾了「不看资料能独立做出来」（recall）。
+ * 里程碑（比如 mvn test 一条命令）不计分：做完实操就算完成，不进阶段平均分。
+ */
 function itemProgress(rec, cur) {
   const it = normalizeItem(rec, cur);
-  if (it.manual) return { pct: 100, parts: [{ key: 'manual', label: '手动', w: 1, pct: 100 }] };
+  const milestone = !!(cur && cur.milestone);
+  if (it.manual) return { pct: 100, parts: [{ key: 'manual', label: '手动', w: 1, pct: 100 }], done: true, scored: !milestone };
+  if (milestone) {
+    const done = !!it.practice.done;
+    return { pct: done ? 100 : 0, parts: [{ key: 'practice', label: '实操', w: 1, pct: done ? 100 : 0 }], done, scored: false };
+  }
   const parts = [];
-  const vids = videoRes(cur);
-  if (vids.length || (cur && cur.est)) parts.push({ key: 'video', label: '视频', w: 0.4, pct: videoPct(it, cur) });
   if (cur && cur.quiz && cur.quiz.length) {
-    parts.push({ key: 'quiz', label: '测试', w: 0.3, pct: it.quiz.best == null ? 0 : Math.round((it.quiz.best / cur.quiz.length) * 100) });
+    parts.push({ key: 'quiz', label: '测试', w: 0.2, pct: it.quiz.best == null ? 0 : Math.round((it.quiz.best / cur.quiz.length) * 100) });
   } else if (cur && cur.check && cur.check.length) {
     const done = it.check.filter(Boolean).length;
-    parts.push({ key: 'check', label: '清单', w: 0.4, pct: Math.round((done / cur.check.length) * 100) });
+    parts.push({ key: 'check', label: '清单', w: 0.8, pct: Math.round((done / cur.check.length) * 100) });
   }
-  if (cur && cur.practice) parts.push({ key: 'practice', label: '实操', w: 0.3, pct: it.practice.done ? 100 : 0 });
-  if (!parts.length) return { pct: 0, parts: [] };
+  if (cur && cur.practice) parts.push({ key: 'practice', label: '实操', w: 0.6, pct: it.practice.done ? 100 : 0 });
+  parts.push({ key: 'recall', label: '复述', w: 0.2, pct: it.recall ? 100 : 0 });
+  if (!parts.length) return { pct: 0, parts: [], done: false, scored: true };
   const wsum = parts.reduce((a, p) => a + p.w, 0);
-  const pct = Math.round((parts.reduce((a, p) => a + p.w * p.pct, 0) / wsum));
-  return { pct: Math.min(100, pct), parts };
+  const pct = Math.min(100, Math.round((parts.reduce((a, p) => a + p.w * p.pct, 0) / wsum)));
+  return { pct, parts, done: pct >= KP_DONE && it.recall, scored: true };
 }
 
-const KP_DONE = 80; // 完成度到 80% 就算这个知识点过了
+const KP_DONE = 80; // 分数到 80% 并且勾了复述，才算这个知识点过了
 
 /* ---------------- 阶段进度 ---------------- */
 
@@ -306,30 +323,37 @@ function stageProgress(stage, saved, curMap) {
   const items = stage.items.length;
   let sum = 0;
   let done = 0;
+  let scored = 0;
   for (let i = 0; i < items; i += 1) {
     const cur = curMap ? curMap(stage.id + ':' + i) : null;
     const p = itemProgress(marks[i], cur);
+    if (!p.scored) continue; // 里程碑不进平均分
+    scored += 1;
     sum += p.pct;
-    if (p.pct >= KP_DONE) done += 1;
+    if (p.done) done += 1;
   }
-  const pct = st.finishedAt ? 100 : (items ? Math.round(sum / items) : 0);
-  return { done, items, pct, finished: !!st.finishedAt };
+  const pct = st.finishedAt ? 100 : (scored ? Math.round(sum / scored) : 0);
+  return { done, items: scored, all: items, pct, finished: !!st.finishedAt };
 }
 
 function overallProgress(state, curMap) {
   let sum = 0;
   let total = 0;
+  let all = 0;
   PLAN.stages.forEach((s) => {
     const items = s.items.length;
     const st = (state.stages && state.stages[s.id]) || {};
     const marks = st.items || [];
     for (let i = 0; i < items; i += 1) {
       const cur = curMap ? curMap(s.id + ':' + i) : null;
-      sum += itemProgress(marks[i], cur).pct;
+      const p = itemProgress(marks[i], cur);
+      all += 1;
+      if (!p.scored) continue; // 里程碑不进平均分
+      sum += p.pct;
       total += 1;
     }
   });
-  return { done: Math.round(sum / 100 * 10) / 10, total, pct: total ? Math.round(sum / total) : 0 };
+  return { done: Math.round(sum / 100 * 10) / 10, total, all, pct: total ? Math.round(sum / total) : 0 };
 }
 
 /* ---------------- B 站链接 ---------------- */
@@ -509,7 +533,7 @@ function buildIcs(startKey, hhmm, minutes, summary) {
     'DTEND:' + startKey.replace(/-/g, '') + 'T' + eh + em + '00',
     'RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR;UNTIL=' + endKey.replace(/-/g, '') + 'T235959',
     'SUMMARY:' + icsEscape(summary || '学习回合：打开 IDE 先敲代码'),
-    'DESCRIPTION:' + icsEscape('回合① 敲代码 25min → 休息 → 回合② 看文档 20min → 回合③ 八股+算法 20min。状态差就只做 15 分钟代码。'),
+    'DESCRIPTION:' + icsEscape('回合① 看视频 + 跟着敲 40min → 休息 → 回合② 看文档 20min → 回合③ 八股+算法 20min → 回合④ 测试核心 10min。状态差就只做 15 分钟代码。'),
     'BEGIN:VALARM',
     'TRIGGER:-PT5M',
     'ACTION:DISPLAY',
@@ -558,7 +582,7 @@ function migrate(raw, today) {
       if (!isDay(k) || !d || typeof d !== 'object') return;
       const r = d.rounds && typeof d.rounds === 'object' ? d.rounds : {};
       st.days[k] = {
-        rounds: { code: !!r.code, doc: !!r.doc, quiz: !!r.quiz },
+        rounds: { code: !!r.code, doc: !!r.doc, quiz: !!r.quiz, test: !!r.test },
         badDay: !!d.badDay,
         note: typeof d.note === 'string' ? d.note : '',
         secs: d.secs && typeof d.secs === 'object' && !Array.isArray(d.secs) ? d.secs : {},
