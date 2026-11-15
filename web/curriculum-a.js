@@ -106,7 +106,7 @@ Object.assign(CURRICULUM, {
   's1:4': {
     title: 'IO（只学概念）',
     res: [
-      { k: 'video', tag: '必看', name: '尚硅谷 Java 入门：IO 流（只看到缓冲流）', bv: 'BV1Kb411W75N', est: 45, note: '看完 FileReader/BufferedReader 就够了', start: '从第 413 集开始' },
+      { k: 'video', tag: '必看', name: '尚硅谷 Java 入门：IO 流（只看到缓冲流）', bv: 'BV1Kb411W75N', est: 45, note: '看完 FileReader/BufferedReader 就够了', start: '从第 583 集《IO流概述与流的分类》开始（579-582 集是每天一考和复习，可跳过）' },
       { k: 'skip', tag: '跳过', name: 'NIO、Netty、序列化框架、文件锁' },
     ],
     quiz: [
@@ -123,7 +123,7 @@ Object.assign(CURRICULUM, {
   's1:5': {
     title: '多线程（只学概念）',
     res: [
-      { k: 'video', tag: '必看', name: '尚硅谷 Java 入门：多线程基础（Thread / Runnable / sleep）', bv: 'BV1Kb411W75N', est: 45, note: '只看基础那几集', start: '从第 583 集开始' },
+      { k: 'video', tag: '必看', name: '尚硅谷 Java 入门：多线程基础（Thread / Runnable / sleep）', bv: 'BV1Kb411W75N', est: 45, note: '只看基础那几集', start: '从第 413 集《章节概述_程序进程线程的概念》开始（404-412 集是 IDEA 的安装和设置，装过就跳过）' },
       { k: 'skip', tag: '跳过', name: 'JUC 全套、AQS、锁源码、线程池源码、并发容器' },
     ],
     quiz: [
