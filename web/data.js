@@ -1,0 +1,609 @@
+/* 数据层：计划内容 + 纯函数（不碰 DOM，可以用 node 直接测） */
+'use strict';
+
+const PLAN = {
+  title: '接口自动化 / 测开实习 · 学习包',
+  goal: '拿到第一份垂直技术实习：接口自动化测试 / 初级测试开发',
+  rules: [
+    '单次学习 20-30 分钟就休息，回合之间彻底离开屏幕',
+    '优先敲代码，拒绝长时间刷视频',
+    '状态差的日子：敲 15 分钟代码也算当日完成，不彻底躺平',
+    '每 4 周复盘一次，超时按 80% 标准放过',
+    '投递不排在最后：2027-02-01 起边学边投',
+  ],
+  daily: {
+    rounds: [
+      { id: 'code', label: '回合① 敲代码', hint: '写 demo / 脚本 / 项目，最重要，优先保证', minutes: 25 },
+      { id: 'doc', label: '回合② 看文档', hint: '官方文档优先，少看长视频', minutes: 20 },
+      { id: 'quiz', label: '回合③ 八股 + 算法', hint: '八股 10 分钟 + LeetCode 1 题', minutes: 20 },
+    ],
+    badDayMinutes: 15,
+    badDayRule: '状态极差的日子只完成回合①的 15 分钟，也算今天完成',
+  },
+  stages: [
+    {
+      id: 's1', no: 1, name: 'JavaSE 基础 + Git + Maven', weeks: 6,
+      items: [
+        'Java 基础语法：变量、分支、循环、数组',
+        '面向对象：类与对象、封装、继承、多态、抽象类、接口',
+        '集合框架：ArrayList、LinkedList、HashMap、HashSet（重点）',
+        '异常处理 try-catch-finally',
+        'IO 简单了解，不深挖 NIO',
+        '多线程只学基础使用',
+        'Git：init / add / commit / push / 简单分支，代码传 Gitee',
+        'Maven：看懂 pom.xml、引入依赖、刷新依赖',
+      ],
+      skip: ['JVM 底层', '并发锁 / JUC 源码', '高级 IO'],
+      deliverable: '学生信息管理控制台项目（增删改查），托管到 Gitee',
+      pass: '能独立写类、用集合完成增删改查、把代码提交到 Gitee',
+    },
+    {
+      id: 's2', no: 2, name: 'MySQL + HTTP + SpringBoot + MyBatis（压缩版）', weeks: 4,
+      items: [
+        'MySQL：建表、增删改查、多表 join 查询',
+        'HTTP：GET/POST、请求头响应头、状态码、JSON 请求体',
+        'SpringBoot：快速搭项目、Controller 开发接口、收发 JSON',
+        'MyBatis：Mapper 编写，实现数据库 CRUD',
+        'Postman 调通自己写的每一个接口',
+      ],
+      skip: ['索引 / 事务 / 隔离级别（挪到阶段 4 当八股背）', 'MySQL 底层调优', 'MVCC 源码', '复杂存储过程'],
+      deliverable: '图书管理后端接口：新增、查询、修改、删除，Postman 可调用，数据落 MySQL',
+      pass: '自己写的接口 Postman 调通，数据库数据正确变更',
+    },
+    {
+      id: 's3', no: 3, name: '接口自动化核心技术栈', weeks: 8,
+      items: [
+        '测试基础：测试用例、等价类、边界值、场景法、缺陷报告（看懂即可）',
+        'TestNG：断言、分组、依赖、参数化、testng.xml（JUnit5 只了解差异）',
+        'Rest-Assured：GET/POST、传参、JSON 解析、响应断言、JWT 鉴权场景',
+        '抓包：Fiddler 或 Charles，练到能改请求参数、复现一次 bug（3 天）',
+        'JMeter 入门：线程组 + HTTP 请求 + 断言 + 聚合报告 + CSV 参数化（5 天）',
+        'Redis 基础：set/get、理解缓存，不搞高级特性',
+        'Linux：grep / tail -f / awk 查日志，启停服务',
+        'Docker：只学把 SpringBoot 打成镜像并跑起来',
+        'Allure 或 ExtentReports 出报告 + log4j2 日志 + 多环境配置',
+        '一条命令 mvn test 跑完全套并出报告',
+      ],
+      skip: ['Selenium UI 自动化', '高级压测', 'K8s', '复杂 Docker 编排'],
+      deliverable: '针对阶段 2 的图书管理接口写一整套自动化脚本：正常场景 + 异常入参 + JWT，可批量执行出报告，Gitee 开源',
+      pass: '新增一个业务接口，能独立配套写出自动化脚本',
+    },
+    {
+      id: 's4', no: 4, name: '工程化 + 八股 + 刷题（边投边补）', weeks: 4,
+      items: [
+        'CI/CD 概念：Jenkins / GitLab-CI 是做什么的，懂概念即可',
+        '八股：Java 基础与集合、MySQL 索引事务、HTTP、SpringBoot、Redis',
+        'JVM 只背高频考点，跳过源码深度解析',
+        'LeetCode：简单为主 + 部分中等，累计 60-80 题即可（别为刷满停项目）',
+        '项目复盘：整理两个项目的踩坑与 bug 排查过程，准备口述素材',
+        '简历初版 + Gitee 仓库清理 + README 写清怎么跑',
+      ],
+      skip: ['Spring 源码', 'JVM 调优源码', '分布式 / 微服务 / 消息队列'],
+      deliverable: '简历初版 + 两个干净的项目仓库',
+      pass: '能在 5 分钟内讲清两个项目：做了什么、踩了什么坑、怎么排查',
+    },
+    {
+      id: 's5', no: 5, name: '项目优化 + 模拟面试 + 投递', weeks: 8,
+      items: [
+        '项目小优化：测试报告输出、异常捕获完善',
+        '录一段 3 分钟屏幕演示，用来讲项目',
+        '模拟面试：对着简历自问自答，重点练讲项目',
+        '投递：自动化测试 + 测试开发实习，一批次 30-50 家',
+        '内推优先：学长学姐、老师、同学、技术群',
+        'JD 筛选：必须写代码、写接口脚本；避开纯手工点点点的伪实习',
+        '每次面试后 24 小时内补上被问倒的那个点',
+      ],
+      skip: ['为了投递去报付费培训班'],
+      deliverable: '拿到实习 offer（优先能远程或每周 3 天的，给毕设留余量）',
+      pass: '至少一次真实面试走完全程，并拿到 offer',
+    },
+  ],
+  milestones: [
+    { date: '2027-01-15', label: '简历第一版写完', kind: 'check' },
+    { date: '2027-02-01', label: '开始投递（不管学没学完）', kind: 'hard' },
+    { date: '2027-03-31', label: '还没 offer → 降到功能测试 / 外包 / 甲方实习', kind: 'stop' },
+    { date: '2027-05-31', label: '还没有 offer → 同时启动第二条路（考公 / 事业单位 / 国企）', kind: 'stop' },
+  ],
+  review: {
+    everyWeeks: 4,
+    questions: [
+      '能独立写出简单的 CRUD 后端接口吗？',
+      '能写自动化脚本完成接口调用和断言吗？',
+      'Git 提交、Maven 依赖、MySQL 基础操作熟练吗？',
+      '这 4 周投了几家？聊了几个在职的人？',
+      '这 4 周实际学了几个小时？和计划的差距在哪？',
+    ],
+    levels: ['吃力', '一般', '顺利'],
+    stopLoss: '连续两次复盘都很吃力：放弃完整测开目标，收缩到接口自动化，求职瞄准自动化测试岗，先拿到垂直实习',
+    neverLearn: ['JUC 高级锁、JVM 调优源码', 'Spring 源码深度解析', 'Docker / K8s 复杂运维', '深度性能压测', 'Selenium UI 自动化'],
+  },
+  applications: {
+    statuses: ['想投', '已投', '笔试', '一面', '二面', 'HR', 'offer', '挂了'],
+    channels: ['内推', 'BOSS直聘', '实习僧', '牛客', '官网', '学校就业网', '其他'],
+    layers: [
+      '中小厂 测试 / 测开 实习',
+      '外包 / 人力外包（门槛最低，能上手真实项目）',
+      '甲方 IT 部门、国企 / 银行科技子公司',
+      '大厂（可以投，别把希望压这里）',
+    ],
+  },
+};
+
+/* ---------------- 日期工具（一律用本地时间的 YYYY-MM-DD，避免时区偏移） ---------------- */
+
+function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+function dateKey(d) {
+  return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+}
+
+function todayKey(now) {
+  return dateKey(now ? new Date(now) : new Date());
+}
+
+function parseDay(key) {
+  const p = String(key).split('-').map(Number);
+  return new Date(p[0], p[1] - 1, p[2]);
+}
+
+function addDays(key, n) {
+  const d = parseDay(key);
+  d.setDate(d.getDate() + n);
+  return dateKey(d);
+}
+
+function daysBetween(fromKey, toKey) {
+  const a = parseDay(fromKey), b = parseDay(toKey);
+  return Math.round((b - a) / 86400000);
+}
+
+function daysUntil(targetKey, fromKey) {
+  return daysBetween(fromKey || todayKey(), targetKey);
+}
+
+function fmtCN(key) {
+  const d = parseDay(key);
+  return (d.getMonth() + 1) + '月' + d.getDate() + '日';
+}
+
+/* ---------------- 打卡与连击 ---------------- */
+
+function emptyDay() {
+  return { rounds: { code: false, doc: false, quiz: false }, badDay: false, note: '', secs: {} };
+}
+
+/** 这一天算不算完成：状态差的日子只要敲了代码就算。 */
+function dayDone(day) {
+  if (!day) return false;
+  const r = day.rounds || {};
+  if (day.badDay) return !!r.code;
+  return !!(r.code && r.doc && r.quiz);
+}
+
+function doneCount(day) {
+  if (!day) return 0;
+  const r = day.rounds || {};
+  return (r.code ? 1 : 0) + (r.doc ? 1 : 0) + (r.quiz ? 1 : 0);
+}
+
+/** 连击天数：今天没完成就从昨天往前数。 */
+function calcStreak(days, today) {
+  const t = today || todayKey();
+  let cursor = dayDone(days[t]) ? t : addDays(t, -1);
+  let n = 0;
+  let guard = 0;
+  while (dayDone(days[cursor]) && guard < 3650) {
+    n += 1;
+    cursor = addDays(cursor, -1);
+    guard += 1;
+  }
+  return n;
+}
+
+function weekStats(days, today) {
+  const t = today || todayKey();
+  let done = 0, minutes = 0;
+  for (let i = 0; i < 7; i += 1) {
+    const k = addDays(t, -i);
+    const d = days[k];
+    if (dayDone(d)) done += 1;
+    if (d && d.secs) minutes += Math.round(Object.values(d.secs).reduce((a, b) => a + b, 0) / 60);
+  }
+  return { done, minutes };
+}
+
+/* ---------------- 单个知识点的进度：视频 40% + 测试 30% + 实操 30% ---------------- */
+
+function emptyItem(est) {
+  return {
+    res: {},                                   // 每个小节各自的进度：{ "0": {pct, at} }
+    video: { url: '', pct: 0, est: est || 0, lastWatchAt: null }, // 老字段，保留兼容
+    quiz: { best: null, tries: 0 },
+    check: [],
+    practice: { done: false, note: '' },
+    manual: false,
+  };
+}
+
+function normalizeItem(rec, cur) {
+  const it = emptyItem(cur && cur.est);
+  if (!rec || typeof rec !== 'object') return it;
+
+  // 小节进度：按 cur.res 的下标来
+  const res = rec.res && typeof rec.res === 'object' && !Array.isArray(rec.res) ? rec.res : {};
+  ((cur && cur.res) || []).forEach((r, i) => {
+    if (r.k !== 'video') return;
+    const old = res[String(i)] || {};
+    it.res[String(i)] = {
+      pct: Math.min(100, Math.max(0, Number(old.pct) || 0)),
+      at: typeof old.at === 'string' ? old.at : null,
+    };
+  });
+
+  const v = rec.video && typeof rec.video === 'object' ? rec.video : {};
+  it.video = {
+    url: typeof v.url === 'string' ? v.url : '',
+    pct: Math.min(100, Math.max(0, Number(v.pct) || 0)),
+    est: Number(v.est) || (cur && cur.est) || 0,
+    lastWatchAt: typeof v.lastWatchAt === 'string' ? v.lastWatchAt : null,
+  };
+  // 老数据：只有一个总进度，挪到第一个视频小节上
+  if (it.video.pct > 0 && Object.keys(it.res).length && !Object.values(it.res).some((x) => x.pct > 0)) {
+    it.res['0'] = { pct: it.video.pct, at: it.video.lastWatchAt };
+  }
+
+  const q = rec.quiz && typeof rec.quiz === 'object' ? rec.quiz : {};
+  it.quiz = { best: q.best == null ? null : Math.max(0, Number(q.best) || 0), tries: Math.max(0, Number(q.tries) || 0) };
+  const total = cur && cur.check ? cur.check.length : 0;
+  it.check = new Array(total).fill(false).map((_, i) => !!(rec.check && rec.check[i]));
+  const p = rec.practice && typeof rec.practice === 'object' ? rec.practice : {};
+  it.practice = { done: !!p.done, note: typeof p.note === 'string' ? p.note : '' };
+  it.manual = !!rec.manual;
+  return it;
+}
+
+/** 这个知识点里要看的视频小节 */
+function videoRes(cur) {
+  return ((cur && cur.res) || []).map((r, i) => ({ r, i })).filter((x) => x.r.k === 'video');
+}
+
+/** 视频整体进度 = 各小节进度的平均（没有小节就退回老的总进度） */
+function videoPct(rec, cur) {
+  const it = normalizeItem(rec, cur);
+  const list = videoRes(cur);
+  if (!list.length) return it.video.pct;
+  const sum = list.reduce((a, x) => a + ((it.res[String(x.i)] || {}).pct || 0), 0);
+  return Math.round(sum / list.length);
+}
+
+/** 一个知识点当前的完成度，附带三段各自的百分比，方便在界面里拆开显示。 */
+function itemProgress(rec, cur) {
+  const it = normalizeItem(rec, cur);
+  if (it.manual) return { pct: 100, parts: [{ key: 'manual', label: '手动', w: 1, pct: 100 }] };
+  const parts = [];
+  const vids = videoRes(cur);
+  if (vids.length || (cur && cur.est)) parts.push({ key: 'video', label: '视频', w: 0.4, pct: videoPct(it, cur) });
+  if (cur && cur.quiz && cur.quiz.length) {
+    parts.push({ key: 'quiz', label: '测试', w: 0.3, pct: it.quiz.best == null ? 0 : Math.round((it.quiz.best / cur.quiz.length) * 100) });
+  } else if (cur && cur.check && cur.check.length) {
+    const done = it.check.filter(Boolean).length;
+    parts.push({ key: 'check', label: '清单', w: 0.4, pct: Math.round((done / cur.check.length) * 100) });
+  }
+  if (cur && cur.practice) parts.push({ key: 'practice', label: '实操', w: 0.3, pct: it.practice.done ? 100 : 0 });
+  if (!parts.length) return { pct: 0, parts: [] };
+  const wsum = parts.reduce((a, p) => a + p.w, 0);
+  const pct = Math.round((parts.reduce((a, p) => a + p.w * p.pct, 0) / wsum));
+  return { pct: Math.min(100, pct), parts };
+}
+
+const KP_DONE = 80; // 完成度到 80% 就算这个知识点过了
+
+/* ---------------- 阶段进度 ---------------- */
+
+function stageProgress(stage, saved, curMap) {
+  const st = saved || {};
+  const marks = st.items || [];
+  const items = stage.items.length;
+  let sum = 0;
+  let done = 0;
+  for (let i = 0; i < items; i += 1) {
+    const cur = curMap ? curMap(stage.id + ':' + i) : null;
+    const p = itemProgress(marks[i], cur);
+    sum += p.pct;
+    if (p.pct >= KP_DONE) done += 1;
+  }
+  const pct = st.finishedAt ? 100 : (items ? Math.round(sum / items) : 0);
+  return { done, items, pct, finished: !!st.finishedAt };
+}
+
+function overallProgress(state, curMap) {
+  let sum = 0;
+  let total = 0;
+  PLAN.stages.forEach((s) => {
+    const items = s.items.length;
+    const st = (state.stages && state.stages[s.id]) || {};
+    const marks = st.items || [];
+    for (let i = 0; i < items; i += 1) {
+      const cur = curMap ? curMap(s.id + ':' + i) : null;
+      sum += itemProgress(marks[i], cur).pct;
+      total += 1;
+    }
+  });
+  return { done: Math.round(sum / 100 * 10) / 10, total, pct: total ? Math.round(sum / total) : 0 };
+}
+
+/* ---------------- B 站链接 ---------------- */
+
+function bvFromText(text) {
+  const m = String(text || '').match(/BV[0-9A-Za-z]{10}/);
+  return m ? m[0] : '';
+}
+
+function biliSearchUrl(keyword) {
+  return 'https://search.bilibili.com/all?keyword=' + encodeURIComponent(String(keyword || ''));
+}
+
+function biliVideoUrl(bv) {
+  return 'https://www.bilibili.com/video/' + bv;
+}
+
+function biliPlayerUrl(bv) {
+  return 'https://player.bilibili.com/player.html?bvid=' + bv + '&page=1&high_quality=1&danmaku=0&autoplay=0';
+}
+
+/** 粗算：去看了多久，换算成百分比（拿你填的视频长度当分母）。 */
+function pctFromMinutes(minutes, estMinutes) {
+  const est = Number(estMinutes) || 0;
+  if (!est || !minutes) return 0;
+  return Math.min(100, Math.round((Number(minutes) / est) * 100));
+}
+
+/** 小节该跳到哪个链接：优先自己填的、其次 BV、最后是搜索页 */
+function resLink(r) {
+  if (!r) return '';
+  if (r.url) return r.url;
+  if (r.bv) return biliVideoUrl(r.bv);
+  if (r.search) return biliSearchUrl(r.search);
+  return '';
+}
+
+/* ---------------- 题库 ---------------- */
+
+/** 把所有知识点里的题目摊平成一维题库 */
+function flatQuestions(cur) {
+  const out = [];
+  Object.keys(cur || {}).sort().forEach((key) => {
+    const item = cur[key] || {};
+    (item.quiz || []).forEach((q, i) => {
+      out.push({ id: key + '#' + i, key: key, qi: i, q: q, title: item.title || key });
+    });
+  });
+  return out;
+}
+
+function bankStats(state, cur) {
+  const all = flatQuestions(cur);
+  const bank = (state && state.bank) || {};
+  let seen = 0;
+  let right = 0;
+  let wrong = 0;
+  const wrongIds = [];
+  all.forEach((item) => {
+    const b = bank[item.id];
+    if (!b) return;
+    seen += 1;
+    right += Number(b.r) || 0;
+    wrong += Number(b.w) || 0;
+    if (b.last === 'wrong') wrongIds.push(item.id);
+  });
+  const tries = right + wrong;
+  return { total: all.length, seen, right, wrong, acc: tries ? Math.round((right / tries) * 100) : 0, wrongIds };
+}
+
+/** 记一次答题结果 */
+function markAnswer(state, id, correct, at) {
+  if (!state.bank) state.bank = {};
+  const b = state.bank[id] || { r: 0, w: 0, last: null, at: null };
+  if (correct) b.r += 1; else b.w += 1;
+  b.last = correct ? 'right' : 'wrong';
+  b.at = at || todayKey();
+  state.bank[id] = b;
+  return b;
+}
+
+/** 抽题：mode = 'random' | 'wrong' | 'key' */
+function pickQuestions(state, cur, mode, key, count) {
+  const all = flatQuestions(cur);
+  let pool = all;
+  if (mode === 'wrong') {
+    const ids = bankStats(state, cur).wrongIds;
+    pool = all.filter((x) => ids.indexOf(x.id) >= 0);
+  } else if (mode === 'key' && key) {
+    pool = all.filter((x) => x.key === key);
+  }
+  const picked = pool.slice();
+  for (let i = picked.length - 1; i > 0; i -= 1) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const t = picked[i];
+    picked[i] = picked[j];
+    picked[j] = t;
+  }
+  return count ? picked.slice(0, count) : picked;
+}
+
+/* ---------------- 复盘 ---------------- */
+
+function nextReviewDate(state) {
+  const every = PLAN.review.everyWeeks * 7;
+  const start = state.startDate || todayKey();
+  const n = (state.reviews || []).length;
+  return addDays(start, every * (n + 1));
+}
+
+function reviewDue(state, today) {
+  const t = today || todayKey();
+  return daysBetween(t, nextReviewDate(state)) <= 0;
+}
+
+/** 连续两次“吃力”（前两题都选了最低档）→ 该止损收缩。 */
+function shouldStopLoss(reviews) {
+  const rs = (reviews || []).slice(-2);
+  if (rs.length < 2) return false;
+  return rs.every((r) => {
+    const a = r.answers || {};
+    const hard = ['q1', 'q2', 'q3'].filter((k) => a[k] === 0).length;
+    return hard >= 2;
+  });
+}
+
+/* ---------------- 投递 ---------------- */
+
+function appStats(apps) {
+  const list = apps || [];
+  const by = {};
+  PLAN.applications.statuses.forEach((s) => { by[s] = 0; });
+  list.forEach((a) => { by[a.status] = (by[a.status] || 0) + 1; });
+  const active = list.filter((a) => ['已投', '笔试', '一面', '二面', 'HR'].indexOf(a.status) >= 0).length;
+  return { total: list.length, active, by };
+}
+
+function parseCsvList(text) {
+  return String(text || '')
+    .split(/[,，、\s]+/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+}
+
+/* ---------------- 日历（.ics）：iOS 上真正能响的提醒 ---------------- */
+
+function icsEscape(s) {
+  return String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n');
+}
+
+function icsStamp(key, hhmm) {
+  return key.replace(/-/g, '') + 'T' + String(hhmm).replace(':', '') + '00';
+}
+
+/**
+ * 生成一个每天重复的学习提醒（默认 20 周，周一到周五）。
+ * @param {string} startKey 开始日期 YYYY-MM-DD
+ * @param {string} hhmm 提醒时间 HH:MM
+ * @param {number} minutes 时长
+ */
+function buildIcs(startKey, hhmm, minutes, summary) {
+  const weeks = 20;
+  const endKey = addDays(startKey, weeks * 7);
+  const start = icsStamp(startKey, hhmm);
+  const endMinutes = Number(hhmm.split(':')[0]) * 60 + Number(hhmm.split(':')[1]) + Number(minutes || 30);
+  const eh = pad2(Math.floor(endMinutes / 60) % 24);
+  const em = pad2(endMinutes % 60);
+  const lines = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//study-app//CN',
+    'CALSCALE:GREGORIAN',
+    'BEGIN:VEVENT',
+    'UID:studypack-' + startKey + '-' + hhmm.replace(':', '') + '@local',
+    'DTSTAMP:' + icsStamp(todayKey(), '00:00') + 'Z',
+    'DTSTART:' + start,
+    'DTEND:' + startKey.replace(/-/g, '') + 'T' + eh + em + '00',
+    'RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR;UNTIL=' + endKey.replace(/-/g, '') + 'T235959',
+    'SUMMARY:' + icsEscape(summary || '学习回合：打开 IDE 先敲代码'),
+    'DESCRIPTION:' + icsEscape('回合① 敲代码 25min → 休息 → 回合② 看文档 20min → 回合③ 八股+算法 20min。状态差就只做 15 分钟代码。'),
+    'BEGIN:VALARM',
+    'TRIGGER:-PT5M',
+    'ACTION:DISPLAY',
+    'DESCRIPTION:' + icsEscape('5 分钟后开始学习回合'),
+    'END:VALARM',
+    'END:VEVENT',
+    'END:VCALENDAR',
+  ];
+  return lines.join('\r\n') + '\r\n';
+}
+
+/* ---------------- 状态 ---------------- */
+
+function defaultState(today) {
+  const t = today || todayKey();
+  const stages = {};
+  PLAN.stages.forEach((s) => { stages[s.id] = { items: s.items.map(() => emptyItem()), startedAt: null, finishedAt: null }; });
+  return {
+    version: 2,
+    startDate: t,
+    settings: { remindAt: '20:00', badDayMinutes: PLAN.daily.badDayMinutes },
+    days: {},
+    stages: stages,
+    reviews: [],
+    apps: [],
+    bank: {},
+  };
+}
+
+/** 补齐缺字段、把坏字段改回合法值，兼容以后加东西。 */
+function migrate(raw, today) {
+  const st = defaultState(today);
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return st;
+  const isDay = (s) => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s);
+
+  if (isDay(raw.startDate)) st.startDate = raw.startDate;
+  if (raw.settings && typeof raw.settings === 'object') {
+    if (typeof raw.settings.remindAt === 'string' && /^\d{1,2}:\d{2}$/.test(raw.settings.remindAt)) {
+      st.settings.remindAt = raw.settings.remindAt;
+    }
+    if (Number.isFinite(raw.settings.badDayMinutes)) st.settings.badDayMinutes = raw.settings.badDayMinutes;
+  }
+  if (raw.days && typeof raw.days === 'object' && !Array.isArray(raw.days)) {
+    Object.keys(raw.days).forEach((k) => {
+      const d = raw.days[k];
+      if (!isDay(k) || !d || typeof d !== 'object') return;
+      const r = d.rounds && typeof d.rounds === 'object' ? d.rounds : {};
+      st.days[k] = {
+        rounds: { code: !!r.code, doc: !!r.doc, quiz: !!r.quiz },
+        badDay: !!d.badDay,
+        note: typeof d.note === 'string' ? d.note : '',
+        secs: d.secs && typeof d.secs === 'object' && !Array.isArray(d.secs) ? d.secs : {},
+      };
+    });
+  }
+  if (Array.isArray(raw.reviews)) st.reviews = raw.reviews.filter((r) => r && typeof r === 'object');
+  if (Array.isArray(raw.apps)) {
+    st.apps = raw.apps.filter((a) => a && typeof a === 'object' && typeof a.company === 'string' && a.company);
+  }
+  if (raw.bank && typeof raw.bank === 'object' && !Array.isArray(raw.bank)) {
+    Object.keys(raw.bank).forEach((k) => {
+      const b = raw.bank[k];
+      if (!b || typeof b !== 'object') return;
+      st.bank[k] = { r: Number(b.r) || 0, w: Number(b.w) || 0, last: b.last === 'right' ? 'right' : b.last === 'wrong' ? 'wrong' : null, at: isDay(b.at) ? b.at : null };
+    });
+  }
+  if (raw.stages && typeof raw.stages === 'object') {
+    PLAN.stages.forEach((s) => {
+      const cur = raw.stages[s.id] && typeof raw.stages[s.id] === 'object' ? raw.stages[s.id] : {};
+      const old = Array.isArray(cur.items) ? cur.items : [];
+      st.stages[s.id] = {
+        // 老版本存的是 true/false，这里转成知识点记录：勾过的当成手动完成
+        items: s.items.map((_, i) => {
+          const rec = old[i];
+          if (typeof rec === 'boolean') return Object.assign(emptyItem(), { manual: rec });
+          return normalizeItem(rec);
+        }),
+        startedAt: isDay(cur.startedAt) ? cur.startedAt : null,
+        finishedAt: isDay(cur.finishedAt) ? cur.finishedAt : null,
+      };
+    });
+  }
+  return st;
+}
+
+/* node 里也能用 */
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = {
+    PLAN, pad2, dateKey, todayKey, parseDay, addDays, daysBetween, daysUntil, fmtCN,
+    emptyDay, dayDone, doneCount, calcStreak, weekStats,
+    emptyItem, normalizeItem, itemProgress, videoRes, videoPct, stageProgress, overallProgress, KP_DONE,
+    bvFromText, biliSearchUrl, biliVideoUrl, biliPlayerUrl, pctFromMinutes, resLink,
+    flatQuestions, bankStats, markAnswer, pickQuestions,
+    nextReviewDate, reviewDue, shouldStopLoss, appStats, parseCsvList, buildIcs, icsEscape,
+    defaultState, migrate,
+  };
+}

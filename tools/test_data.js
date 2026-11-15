@@ -1,0 +1,186 @@
+/* data.js 的逻辑测试：node tools/test_data.js */
+'use strict';
+
+const fs = require('fs');
+const path = require('path');
+const vm = require('vm');
+
+const web = path.join(__dirname, '..', 'web');
+const sandbox = { module: { exports: {} }, console };
+sandbox.exports = sandbox.module.exports;
+vm.createContext(sandbox);
+['curriculum.js', 'curriculum-a.js', 'curriculum-b.js', 'data.js'].forEach((name) => {
+  vm.runInContext(fs.readFileSync(path.join(web, name), 'utf8'), sandbox, { filename: name });
+});
+const D = sandbox.module.exports;
+const CUR = vm.runInContext('CURRICULUM', sandbox);
+
+let pass = 0, fail = 0;
+function ok(name, cond, extra) {
+  if (cond) { pass += 1; console.log('  ok  ' + name); }
+  else { fail += 1; console.log('FAIL  ' + name + (extra ? '  → ' + extra : '')); }
+}
+
+console.log('计划数据');
+ok('五个阶段', D.PLAN.stages.length === 5, D.PLAN.stages.length);
+ok('每阶段都有必学项', D.PLAN.stages.every((s) => s.items.length >= 5));
+ok('每阶段都有产出和通过标准', D.PLAN.stages.every((s) => s.deliverable && s.pass && s.weeks > 0));
+ok('三回合', D.PLAN.daily.rounds.length === 3);
+ok('复盘 5 问', D.PLAN.review.questions.length === 5);
+ok('四个关键节点', D.PLAN.milestones.length === 4);
+
+console.log('日期');
+ok('dateKey', D.dateKey(new Date(2026, 9, 4)) === '2026-10-04');
+ok('addDays 跨月', D.addDays('2026-10-31', 1) === '2026-11-01');
+ok('addDays 跨年', D.addDays('2026-12-31', 1) === '2027-01-01');
+ok('daysBetween', D.daysBetween('2026-10-04', '2027-02-01') === 120, D.daysBetween('2026-10-04', '2027-02-01'));
+ok('daysUntil 从今天算', D.daysUntil('2027-02-01', '2027-01-01') === 31);
+
+console.log('打卡与连击');
+const days = {};
+ok('没记录不算完成', D.dayDone(days['2026-10-01']) === false);
+days['2026-10-01'] = { rounds: { code: true, doc: true, quiz: true }, badDay: false };
+ok('三回合齐了才算完成', D.dayDone(days['2026-10-01']) === true);
+days['2026-10-02'] = { rounds: { code: true, doc: false, quiz: false }, badDay: false };
+ok('差两回合不算完成', D.dayDone(days['2026-10-02']) === false);
+days['2026-10-02'].badDay = true;
+ok('状态差：只敲代码也算完成', D.dayDone(days['2026-10-02']) === true);
+ok('连击=2', D.calcStreak(days, '2026-10-02') === 2, D.calcStreak(days, '2026-10-02'));
+days['2026-10-03'] = { rounds: { code: false, doc: false, quiz: false }, badDay: false };
+ok('今天没做时从昨天数', D.calcStreak(days, '2026-10-03') === 2, D.calcStreak(days, '2026-10-03'));
+ok('doneCount', D.doneCount(days['2026-10-01']) === 3);
+const wk = D.weekStats(days, '2026-10-02');
+ok('周统计天数', wk.done === 2, JSON.stringify(wk));
+
+console.log('知识点进度');
+const curQ = { est: 100, quiz: [{ a: 0 }, { a: 1 }, { a: 2 }, { a: 3 }], practice: {} };
+const rec0 = D.emptyItem(100);
+ok('初始 0%', D.itemProgress(rec0, curQ).pct === 0);
+rec0.video.pct = 50;
+ok('视频 50% → 20%', D.itemProgress(rec0, curQ).pct === 20, D.itemProgress(rec0, curQ).pct);
+rec0.quiz.best = 4;
+ok('测试满分 → 50%', D.itemProgress(rec0, curQ).pct === 50, D.itemProgress(rec0, curQ).pct);
+rec0.practice.done = true;
+ok('加实操 → 80%', D.itemProgress(rec0, curQ).pct === 80, D.itemProgress(rec0, curQ).pct);
+ok('三段拆得开', D.itemProgress(rec0, curQ).parts.map((p) => p.key).join(',') === 'video,quiz,practice');
+const recManual = D.normalizeItem({ manual: true }, curQ);
+ok('手动标记 = 100%', D.itemProgress(recManual, curQ).pct === 100);
+const curCheck = { est: 60, check: ['a', 'b', 'c'] };
+const recCheck = D.normalizeItem({ check: [true, false, false] }, curCheck);
+ok('清单型：勾 1/3 且没看视频 → 17%', D.itemProgress(recCheck, curCheck).pct === 17, D.itemProgress(recCheck, curCheck).pct);
+ok('清单长度按内容补齐', D.normalizeItem({}, curCheck).check.length === 3);
+ok('滑块越界被夹住', D.normalizeItem({ video: { pct: 999 } }, curCheck).video.pct === 100);
+
+console.log('B 站链接');
+ok('从链接里抠 BV 号', D.bvFromText('https://www.bilibili.com/video/BV1xx411c7mD?spm=1') === 'BV1xx411c7mD');
+ok('没有 BV 号返回空', D.bvFromText('随便一段字') === '');
+ok('搜索链接会转义', D.biliSearchUrl('Java 集合').indexOf('Java%20%E9%9B%86%E5%90%88') > 0);
+ok('播放器链接带 bvid', D.biliPlayerUrl('BV1xx411c7mD').indexOf('bvid=BV1xx411c7mD') > 0);
+ok('粗算：25 分钟 / 估 100 分钟 = 25%', D.pctFromMinutes(25, 100) === 25);
+ok('粗算封顶 100%', D.pctFromMinutes(300, 100) === 100);
+ok('没填估时就不粗算', D.pctFromMinutes(30, 0) === 0);
+
+console.log('阶段进度');
+const st = { stages: {} };
+D.PLAN.stages.forEach((s) => { st.stages[s.id] = { items: s.items.map(() => D.emptyItem()) }; });
+const curAll = (key) => ({ est: 60, quiz: [{ a: 0 }, { a: 0 }], practice: {} });
+st.stages.s1.items[0] = D.normalizeItem({ video: { pct: 100 } }, curAll());
+const p1 = D.stageProgress(D.PLAN.stages[0], st.stages.s1, curAll);
+ok('阶段 1：只看完 1 个知识点的视频', p1.done === 0 && p1.pct === 5, JSON.stringify(p1));
+st.stages.s1.items[0].quiz.best = 2;
+st.stages.s1.items[0].practice.done = true;
+const p2 = D.stageProgress(D.PLAN.stages[0], st.stages.s1, curAll);
+ok('凑够 80% 才算过', p2.done === 1, JSON.stringify(p2));
+const all = D.overallProgress(st, curAll);
+ok('总进度算得出', all.total === 36 && all.pct >= 2 && all.pct <= 4, JSON.stringify(all));
+
+console.log('复盘');
+const st2 = D.defaultState('2026-10-04');
+ok('下次复盘 = 起始 + 28 天', D.nextReviewDate(st2) === '2026-11-01', D.nextReviewDate(st2));
+ok('今天不用复盘', D.reviewDue(st2, '2026-10-04') === false);
+ok('到了复盘日要复盘', D.reviewDue(st2, '2026-11-02') === true);
+ok('一次吃力不算止损', D.shouldStopLoss([{ answers: { q1: 0, q2: 0, q3: 1 } }]) === false);
+ok('连续两次吃力 → 止损', D.shouldStopLoss([
+  { answers: { q1: 0, q2: 0, q3: 1 } },
+  { answers: { q1: 0, q2: 1, q3: 0 } },
+]) === true);
+ok('一次顺利打断止损', D.shouldStopLoss([
+  { answers: { q1: 0, q2: 0, q3: 0 } },
+  { answers: { q1: 2, q2: 2, q3: 2 } },
+]) === false);
+
+console.log('投递');
+const apps = [
+  { company: 'A', status: '已投' },
+  { company: 'B', status: '一面' },
+  { company: 'C', status: '挂了' },
+];
+const as = D.appStats(apps);
+ok('总数', as.total === 3);
+ok('进行中', as.active === 2, JSON.stringify(as));
+ok('按状态计数', as.by['一面'] === 1);
+
+console.log('日历文件');
+const ics = D.buildIcs('2026-10-05', '20:00', 65, '学习回合');
+ok('有 VCALENDAR', ics.indexOf('BEGIN:VCALENDAR') === 0);
+ok('有 RRULE 周一到周五', ics.indexOf('RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR') > 0);
+ok('DTSTART 正确', ics.indexOf('DTSTART:20261005T200000') > 0);
+ok('DTEND = 21:05', ics.indexOf('T210500') > 0, ics.split('\r\n').find((l) => l.startsWith('DTEND')));
+ok('有提前 5 分钟提醒', ics.indexOf('TRIGGER:-PT5M') > 0);
+ok('CRLF 换行', ics.indexOf('\r\n') > 0);
+ok('逗号被转义', D.icsEscape('a,b;c') === 'a\\,b\\;c');
+
+console.log('分小节进度');
+const cur2 = { res: [{ k: 'video', est: 60 }, { k: 'doc' }, { k: 'video', est: 30 }], quiz: [{ a: 0 }, { a: 0 }], practice: {} };
+const r2 = D.normalizeItem({}, cur2);
+ok('两条视频各记各的', Object.keys(r2.res).join(',') === '0,2', Object.keys(r2.res).join(','));
+ok('没看不给分', D.videoPct(r2, cur2) === 0);
+const r3 = D.normalizeItem({ res: { 0: { pct: 100 }, 2: { pct: 50 } } }, cur2);
+ok('视频取平均 75%', D.videoPct(r3, cur2) === 75, D.videoPct(r3, cur2));
+ok('知识点进度 = 40 × 0.75 = 30%', D.itemProgress(r3, cur2).pct === 30, D.itemProgress(r3, cur2).pct);
+ok('老的整体进度挪到第一条', D.videoPct(D.normalizeItem({ video: { pct: 60 } }, cur2), cur2) === 30);
+ok('doc 小节不算视频', D.videoRes(cur2).length === 2);
+
+console.log('内容完整性');
+const keys = Object.keys(CUR);
+ok('36 个知识点都有内容', keys.length === 36, keys.length);
+ok('每个都有资源清单', keys.every((k) => (CUR[k].res || []).length > 0));
+ok('每个都有标题', keys.every((k) => typeof CUR[k].title === 'string' && CUR[k].title.length > 2));
+ok('技术点有题、做事点有清单', keys.every((k) => (CUR[k].quiz || []).length || (CUR[k].check || []).length));
+ok('视频小节都有链接或搜索词', keys.every((k) => (CUR[k].res || []).every((r) => r.k !== 'video' || r.bv || r.url || r.search)));
+ok('单选题都有选项和解析', keys.every((k) => (CUR[k].quiz || []).every((q) => q.why && q.o.length >= 3 && q.a >= 0 && q.a < q.o.length)));
+ok('实操都有验收标准', keys.every((k) => !CUR[k].practice || CUR[k].practice.accept.length >= 2));
+ok('BV 号格式正确', keys.every((k) => (CUR[k].res || []).every((r) => !r.bv || /^BV[0-9A-Za-z]{10}$/.test(r.bv))));
+
+console.log('题库');
+const flat = D.flatQuestions(CUR);
+ok('题库摊平后有 80 题以上', flat.length > 80, flat.length);
+ok('题目 id 唯一', new Set(flat.map((x) => x.id)).size === flat.length);
+const stB = D.defaultState('2026-10-04');
+D.markAnswer(stB, 's1:0#0', false, '2026-10-04');
+D.markAnswer(stB, 's1:0#1', true, '2026-10-04');
+const bs = D.bankStats(stB, CUR);
+ok('错题进错题本', bs.wrongIds.join(',') === 's1:0#0', bs.wrongIds.join(','));
+ok('正确率 50%', bs.acc === 50, bs.acc);
+ok('做过 2 题', bs.seen === 2);
+D.markAnswer(stB, 's1:0#0', true, '2026-10-05');
+ok('做对后移出错题本', D.bankStats(stB, CUR).wrongIds.length === 0);
+ok('随机抽 10 题', D.pickQuestions(stB, CUR, 'random', null, 10).length === 10);
+ok('按知识点抽题', D.pickQuestions(stB, CUR, 'key', 's2:0', 0).every((q) => q.key === 's2:0'));
+ok('题库总数 = 各点题数之和', bs.total === keys.reduce((a, k) => a + ((CUR[k].quiz || []).length), 0));
+ok('存档保留题库记录', D.migrate({ bank: { 's1:0#0': { r: 1, w: 2, last: 'wrong', at: '2026-10-01' } } }, '2026-10-04').bank['s1:0#0'].w === 2);
+
+console.log('存档兼容');
+const raw = { days: { '2026-10-01': { rounds: { code: true } } }, stages: { s1: { items: [true, false] } }, reviews: 'x' };
+const mig = D.migrate(raw, '2026-10-04');
+ok('坏字段被修好', Array.isArray(mig.reviews));
+ok('s1 补齐成 8 项', mig.stages.s1.items.length === D.PLAN.stages[0].items.length, mig.stages.s1.items.length);
+ok('保留已有打卡', mig.days['2026-10-01'].rounds.code === true);
+ok('老版本的勾被当成手动完成', mig.stages.s1.items[0].manual === true && mig.stages.s1.items[1].manual === false);
+ok('老勾的进度算 100%', D.itemProgress(mig.stages.s1.items[0], { est: 60 }).pct === 100);
+ok('空输入返回默认', D.migrate(null).stages.s1.items.length === D.PLAN.stages[0].items.length);
+ok('知识点记录结构完整', Object.keys(D.migrate(null).stages.s1.items[0]).join(',') === 'res,video,quiz,check,practice,manual');
+
+console.log('');
+console.log(fail === 0 ? `全部通过：${pass} 项` : `${pass} 项通过，${fail} 项失败`);
+process.exit(fail === 0 ? 0 : 1);

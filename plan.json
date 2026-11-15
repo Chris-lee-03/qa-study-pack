@@ -1,0 +1,158 @@
+{
+  "version": 1,
+  "title": "接口自动化 / 测开实习 · 学习包",
+  "goal": "拿到第一份垂直技术实习：接口自动化测试 / 初级测试开发",
+  "audience": "专升本 · 大四 · 代码基础≈0 · ADHD",
+  "rules": [
+    "单次学习 20-30 分钟就休息，回合之间彻底离开屏幕",
+    "优先敲代码，拒绝长时间刷视频",
+    "状态差的日子：敲 15 分钟代码也算当日完成，不彻底躺平",
+    "每 4 周复盘一次，超时按 80% 标准放过",
+    "投递不排在最后：2027-02-01 起边学边投"
+  ],
+  "daily": {
+    "rounds": [
+      { "id": "code", "label": "回合① 敲代码", "hint": "写 demo / 脚本 / 项目，最重要，优先保证", "minutes": 25 },
+      { "id": "doc", "label": "回合② 看文档", "hint": "官方文档优先，少看长视频", "minutes": 20 },
+      { "id": "quiz", "label": "回合③ 八股 + 算法", "hint": "八股 10 分钟 + LeetCode 1 题", "minutes": 20 }
+    ],
+    "badDayMinutes": 15,
+    "badDayRule": "状态极差的日子只完成回合①的 15 分钟，也算今天完成"
+  },
+  "stages": [
+    {
+      "id": "s1",
+      "no": 1,
+      "name": "JavaSE 基础 + Git + Maven",
+      "weeks": 6,
+      "items": [
+        "Java 基础语法：变量、分支、循环、数组",
+        "面向对象：类与对象、封装、继承、多态、抽象类、接口",
+        "集合框架：ArrayList、LinkedList、HashMap、HashSet（重点）",
+        "异常处理 try-catch-finally",
+        "IO 简单了解，不深挖 NIO",
+        "多线程只学基础使用",
+        "Git：init / add / commit / push / 简单分支，代码传 Gitee",
+        "Maven：看懂 pom.xml、引入依赖、刷新依赖"
+      ],
+      "skip": ["JVM 底层", "并发锁 / JUC 源码", "高级 IO"],
+      "deliverable": "学生信息管理控制台项目（增删改查），托管到 Gitee",
+      "pass": "能独立写类、用集合完成增删改查、把代码提交到 Gitee"
+    },
+    {
+      "id": "s2",
+      "no": 2,
+      "name": "MySQL + HTTP + SpringBoot + MyBatis（压缩版）",
+      "weeks": 4,
+      "items": [
+        "MySQL：建表、增删改查、多表 join 查询",
+        "HTTP：GET/POST、请求头响应头、状态码、JSON 请求体",
+        "SpringBoot：快速搭项目、Controller 开发接口、收发 JSON",
+        "MyBatis：Mapper 编写，实现数据库 CRUD",
+        "Postman 调通自己写的每一个接口"
+      ],
+      "skip": ["索引 / 事务 / 隔离级别（挪到阶段 4 当八股背）", "MySQL 底层调优", "MVCC 源码", "复杂存储过程"],
+      "deliverable": "图书管理后端接口：新增、查询、修改、删除，Postman 可调用，数据落 MySQL",
+      "pass": "自己写的接口 Postman 调通，数据库数据正确变更"
+    },
+    {
+      "id": "s3",
+      "no": 3,
+      "name": "接口自动化核心技术栈",
+      "weeks": 8,
+      "items": [
+        "测试基础：测试用例、等价类、边界值、场景法、缺陷报告（看懂即可）",
+        "TestNG：断言、分组、依赖、参数化、testng.xml（JUnit5 只了解差异）",
+        "Rest-Assured：GET/POST、传参、JSON 解析、响应断言、JWT 鉴权场景",
+        "抓包：Fiddler 或 Charles，练到能改请求参数、复现一次 bug（3 天）",
+        "JMeter 入门：线程组 + HTTP 请求 + 断言 + 聚合报告 + CSV 参数化（5 天）",
+        "Redis 基础：set/get、理解缓存，不搞高级特性",
+        "Linux：grep / tail -f / awk 查日志，启停服务",
+        "Docker：只学把 SpringBoot 打成镜像并跑起来",
+        "Allure 或 ExtentReports 出报告 + log4j2 日志 + 多环境配置",
+        "一条命令 mvn test 跑完全套并出报告"
+      ],
+      "skip": ["Selenium UI 自动化", "高级压测", "K8s", "复杂 Docker 编排"],
+      "deliverable": "针对阶段 2 的图书管理接口写一整套自动化脚本：正常场景 + 异常入参 + JWT，可批量执行出报告，Gitee 开源",
+      "pass": "新增一个业务接口，能独立配套写出自动化脚本"
+    },
+    {
+      "id": "s4",
+      "no": 4,
+      "name": "工程化 + 八股 + 刷题（边投边补）",
+      "weeks": 4,
+      "items": [
+        "CI/CD 概念：Jenkins / GitLab-CI 是做什么的，懂概念即可",
+        "八股：Java 基础与集合、MySQL 索引事务、HTTP、SpringBoot、Redis",
+        "JVM 只背高频考点，跳过源码深度解析",
+        "LeetCode：简单为主 + 部分中等，累计 60-80 题即可（别为刷满停项目）",
+        "项目复盘：整理两个项目的踩坑与 bug 排查过程，准备口述素材",
+        "简历初版 + Gitee 仓库清理 + README 写清怎么跑"
+      ],
+      "skip": ["Spring 源码", "JVM 调优源码", "分布式 / 微服务 / 消息队列"],
+      "deliverable": "简历初版 + 两个干净的项目仓库",
+      "pass": "能在 5 分钟内讲清两个项目：做了什么、踩了什么坑、怎么排查"
+    },
+    {
+      "id": "s5",
+      "no": 5,
+      "name": "项目优化 + 模拟面试 + 投递",
+      "weeks": 8,
+      "items": [
+        "项目小优化：测试报告输出、异常捕获完善",
+        "录一段 3 分钟屏幕演示，用来讲项目",
+        "模拟面试：对着简历自问自答，重点练讲项目",
+        "投递：自动化测试 + 测试开发实习，一批次 30-50 家",
+        "内推优先：学长学姐、老师、同学、技术群",
+        "JD 筛选：必须写代码、写接口脚本；避开纯手工点点点的伪实习",
+        "每次面试后 24 小时内补上被问倒的那个点"
+      ],
+      "skip": ["为了投递去报付费培训班"],
+      "deliverable": "拿到实习 offer（优先能远程或每周 3 天的，给毕设留余量）",
+      "pass": "至少一次真实面试走完全程，并拿到 offer"
+    }
+  ],
+  "timeline": [
+    { "date": "2026-10", "plan": "阶段 1：JavaSE 核心 + Git + Maven", "apply": "建 Gitee、写 README，开始刷 JD 看要求" },
+    { "date": "2026-11", "plan": "阶段 2 压缩版：MySQL + SpringBoot + MyBatis + Postman", "apply": "" },
+    { "date": "2027-01", "plan": "阶段 3 上半：TestNG + Rest-Assured 打通自己的接口", "apply": "1 月中：简历第一版" },
+    { "date": "2027-02", "plan": "阶段 3 下半：异常场景、JWT、报告、mvn test 一条命令", "apply": "2 月起开始投递（日常实习 + 春招）" },
+    { "date": "2027-03", "plan": "边面边补：抓包、JMeter、八股、算法；阶段 4", "apply": "主战场，每次面试后 24 小时补短板" },
+    { "date": "2027-05", "plan": "实习（优先远程 / 每周 3 天）+ 毕设", "apply": "实习转正 / 正式岗并行投" }
+  ],
+  "milestones": [
+    { "date": "2027-01-15", "label": "简历第一版写完", "kind": "check" },
+    { "date": "2027-02-01", "label": "开始投递（不管学没学完）", "kind": "hard" },
+    { "date": "2027-03-31", "label": "还没offer → 目标降到功能测试 / 外包 / 甲方实习", "kind": "stop" },
+    { "date": "2027-05-31", "label": "还没有 offer → 同时启动第二条路（考公 / 事业单位 / 国企）", "kind": "stop" }
+  ],
+  "review": {
+    "everyWeeks": 4,
+    "questions": [
+      "能独立写出简单的 CRUD 后端接口吗？",
+      "能写自动化脚本完成接口调用和断言吗？",
+      "Git 提交、Maven 依赖、MySQL 基础操作熟练吗？",
+      "这 4 周投了几家？聊了几个在职的人？",
+      "这 4 周实际学了几个小时？和计划的差距在哪？"
+    ],
+    "stopLoss": "连续两次复盘都很吃力：放弃完整测开目标，收缩到接口自动化，求职瞄准自动化测试岗，先拿到垂直实习",
+    "neverLearn": [
+      "JUC 高级锁、JVM 调优源码",
+      "Spring 源码深度解析",
+      "Docker / K8s 复杂运维",
+      "深度性能压测",
+      "Selenium UI 自动化"
+    ]
+  },
+  "applications": {
+    "startDate": "2027-02-01",
+    "statuses": ["想投", "已投", "笔试", "一面", "二面", "HR", "offer", "挂了"],
+    "channels": ["内推", "BOSS直聘", "实习僧", "牛客", "官网", "学校就业网", "其他"],
+    "layers": [
+      "中小厂 测试 / 测开 实习",
+      "外包 / 人力外包（门槛最低，能上手真实项目）",
+      "甲方 IT 部门、国企 / 银行科技子公司",
+      "大厂（可以投，别把希望压这里）"
+    ]
+  }
+}

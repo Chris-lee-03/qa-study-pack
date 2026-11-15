@@ -1,0 +1,16 @@
+# 构建产物：上传包可以随时用 web/ 目录重新打，不进仓库
+上传包-*.zip
+
+# 生成的二维码里含本机局域网 IP，不随仓库分发（本地预览.bat 会重新生成）
+手机扫码打开.png
+
+# 打包进来的第三方 Python 依赖（qrcode / colorama），按需 pip 安装即可
+tools/_qrlib/
+
+# 系统 / 编辑器杂物
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
+node_modules/
