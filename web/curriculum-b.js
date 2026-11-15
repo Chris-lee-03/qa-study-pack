@@ -33,7 +33,7 @@ Object.assign(CURRICULUM, {
     title: 'TestNG（注解 / 断言 / 数据驱动）',
     res: [
       { k: 'video', tag: '必看', name: '云朵拿铁_ TestNG 实战（前半部分，先跳过 Allure）', bv: 'BV1G38iz2ErT', est: 90, start: '从第 2 集开始' },
-      { k: 'doc', tag: '查阅', name: 'TestNG 官方文档（GitHub Wiki）', url: 'https://github.com/cbeust/testng/wiki', note: '旧文档页已返回 404，改用官方 GitHub Wiki（已验证能打开）' },
+      { k: 'doc', tag: '查阅', name: 'TestNG 官方文档（GitHub Wiki）', url: 'https://github.com/cbeust/testng/wiki', note: '旧文档页已返回 404，改用官方 GitHub Wiki（已验证能打开）；文档里的示例代码最有用，直接复制到项目里改着跑' },
       { k: 'skip', tag: '跳过', name: '高级监听器、复杂分组策略（后期再补）' },
     ],
     quiz: [
@@ -55,7 +55,7 @@ Object.assign(CURRICULUM, {
   's3:2': {
     title: 'Rest-Assured 接口自动化（核心）',
     res: [
-      { k: 'doc', tag: '必看', name: 'Rest-Assured 官方文档（Usage 部分，代码优先）', url: 'https://rest-assured.io/' },
+      { k: 'doc', tag: '必看', name: 'Rest-Assured 官方文档（Usage 部分，代码优先）', url: 'https://rest-assured.io/', note: '文档里的示例代码最有用：直接复制到项目里改着跑' },
       { k: 'video', tag: '查阅', name: 'B 站 Rest-Assured 实战课', search: 'Rest-Assured Java 接口自动化 实战', est: 480, note: '选 6-10 小时以内的实战向，别选长篇付费课', start: '搜到课程后从第一课正课内容开始，跳过导读和资料介绍' },
       { k: 'skip', tag: '跳过', name: 'Schema 高级校验、复杂 POJO 序列化框架（先用字符串 + jsonPath）' },
     ],
@@ -183,7 +183,7 @@ Object.assign(CURRICULUM, {
   's3:8': {
     title: 'Allure 报告 + 脚本分层',
     res: [
-      { k: 'doc', tag: '必看', name: 'Allure 官方文档（Reports 部分）', url: 'https://docs.qameta.io/allure/' },
+      { k: 'doc', tag: '必看', name: 'Allure 官方文档（Reports 部分）', url: 'https://docs.qameta.io/allure/', note: '文档里的示例代码最有用：直接复制到项目里改着跑' },
       { k: 'video', tag: '查阅', name: '云朵拿铁_ TestNG 实战（后半段：Allure 集成）', bv: 'BV1G38iz2ErT', est: 60, start: '从第 4 集开始（未确认，是推断：5 集标题都一样，查不到 Allure 从哪集开始，如果第 4 集还是 TestNG 就继续往后找；视频总长 96.5 分钟）' },
       { k: 'skip', tag: '跳过', name: '过度设计框架（自研断言引擎、UI 封装层）' },
     ],
@@ -228,7 +228,7 @@ Object.assign(CURRICULUM, {
   's3:10': {
     title: '测试理论',
     res: [
-      { k: 'doc', tag: '必看', name: '测试理论速查：测试流程、黑盒方法、缺陷生命周期、怎么写 bug 单', note: '不用背大段理论，知道流程和术语，能写出一份合格的 bug 单就行', start: '搜到课程后从第一课正课内容开始，跳过导读和资料介绍' },
+      { k: 'doc', tag: '必看', name: '测试理论速查：测试流程、黑盒方法、缺陷生命周期、怎么写 bug 单', note: '纯概念类：每天只看 10 分钟，看完立刻写一份 bug 单验证一次；不用背大段理论，知道流程和术语就行', start: '搜到课程后从第一课正课内容开始，跳过导读和资料介绍' },
       { k: 'practice', tag: '练习', name: '给核心项目里故意埋的 bug 写 bug 报告（见阶段 3 交付物）' },
       { k: 'skip', tag: '跳过', name: '测试管理理论、CMMI、测试成熟度模型这些考试向内容' },
     ],

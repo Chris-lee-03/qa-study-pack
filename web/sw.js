@@ -1,5 +1,5 @@
 /* 离线缓存：装到主屏幕后断网也能打开 */
-const CACHE = 'study-pack-v8';
+const CACHE = 'study-pack-v9';
 
 /* 注意：这里绝对不放 './index.html'。
  * Cloudflare Pages 会把 /index.html 用 308 跳到 /，存下来就是"带跳转的响应"，

@@ -10,7 +10,8 @@ Object.assign(CURRICULUM, {
     title: 'Java 基础语法与数组',
     res: [
       { k: 'video', tag: '必看', name: '尚硅谷宋红康 Java 入门：语法 + 数组', bv: 'BV1Kb411W75N', est: 60, note: '倍速，直接跳到语法和数组两章', start: '从第 031 集 HelloWorld 开始（001–030 集是计算机基础理论，可跳过；装 JDK 看 028–030 集）；基础语法加数组共 170 多集；实操要先学到 Scanner（092、093 集）、for 循环（106–112 集）、一维数组（138–141 集）' },
-      { k: 'doc', tag: '查阅', name: '廖雪峰 Java 教程（语法速查）', url: 'https://www.liaoxuefeng.com/wiki/1252599548343744' },
+      { k: 'practice', tag: '练习', name: 'how2j 在线练习：跟着练', url: 'https://how2j.cn/', note: '在线练，跑通再往下走' },
+      { k: 'practice', tag: '练习', name: '廖雪峰 Java 教程示例代码：照着敲一遍', url: 'https://www.liaoxuefeng.com/wiki/1252599548343744', note: '示例代码直接敲，别只看；敲完改个数值再跑一次' },
       { k: 'skip', tag: '跳过', name: 'GUI、网络编程、反射深度、NIO、完整 Java8 新特性（Lambda 了解即可）' },
     ],
     quiz: [
@@ -35,7 +36,7 @@ Object.assign(CURRICULUM, {
     title: '面向对象（封装/继承/多态/抽象/接口）',
     res: [
       { k: 'video', tag: '必看', name: '尚硅谷 Java 入门：面向对象章节', bv: 'BV1Kb411W75N', est: 90, note: '同一个视频，跳到面向对象那一章；这一章要多敲几遍', start: '从第 175 集开始' },
-      { k: 'doc', tag: '查阅', name: '廖雪峰 Java 教程：面向对象', url: 'https://www.liaoxuefeng.com/wiki/1252599548343744' },
+      { k: 'practice', tag: '练习', name: '廖雪峰 Java 教程示例代码（面向对象）：照着敲一遍', url: 'https://www.liaoxuefeng.com/wiki/1252599548343744', note: '示例代码直接敲，别只看' },
     ],
     quiz: [
       { q: '接口里的普通方法默认是什么修饰符？', o: ['private', 'public abstract', 'protected final', 'static'], a: 1, why: '接口方法默认 public abstract；JDK8 之后才有 default 方法。' },
@@ -59,7 +60,7 @@ Object.assign(CURRICULUM, {
     title: '集合框架（ArrayList / HashMap 重点）',
     res: [
       { k: 'video', tag: '必看', name: '尚硅谷 Java 入门：集合章节（List / Map）', bv: 'BV1Kb411W75N', est: 120, note: '同一视频跳集合章；ArrayList 和 HashMap 各看两遍', start: '从第 513 集开始' },
-      { k: 'doc', tag: '查阅', name: '廖雪峰 Java：集合', url: 'https://www.liaoxuefeng.com/wiki/1252599548343744' },
+      { k: 'practice', tag: '练习', name: '廖雪峰 Java 示例代码（集合）：照着敲一遍', url: 'https://www.liaoxuefeng.com/wiki/1252599548343744', note: '示例代码直接敲，别只看' },
     ],
     quiz: [
       { q: 'HashMap 的 key 可以是 null 吗？', o: ['可以，且只能有一个', '可以，可以有多个', '不可以', '只有 JDK8 以后可以'], a: 0, why: 'HashMap 允许一个 null key，多个会互相覆盖。' },
@@ -84,7 +85,7 @@ Object.assign(CURRICULUM, {
     title: '异常处理与常用类',
     res: [
       { k: 'video', tag: '必看', name: '尚硅谷 Java 入门：异常 + 常用类章节', bv: 'BV1Kb411W75N', est: 60, note: '同一视频跳异常章；String、包装类、日期类扫一遍就行', start: '从第 369 集开始' },
-      { k: 'doc', tag: '查阅', name: '廖雪峰 Java：异常', url: 'https://www.liaoxuefeng.com/wiki/1252599548343744' },
+      { k: 'practice', tag: '练习', name: '廖雪峰 Java 示例代码（异常）：照着敲一遍', url: 'https://www.liaoxuefeng.com/wiki/1252599548343744', note: '示例代码直接敲，别只看' },
     ],
     quiz: [
       { q: 'finally 块什么时候执行？', o: ['只有正常结束时', '只有抛异常时', '无论是否抛异常都执行（除非 JVM 直接退出）', '从来不执行'], a: 2, why: 'finally 用来放释放资源这类必须执行的代码。' },
@@ -148,7 +149,7 @@ Object.assign(CURRICULUM, {
   's1:6': {
     title: 'Git',
     res: [
-      { k: 'doc', tag: '必看', name: '廖雪峰 Git 教程（主文档）', url: 'https://www.liaoxuefeng.com/wiki/896043488296544' },
+      { k: 'doc', tag: '必看', name: '廖雪峰 Git 教程（主文档）', url: 'https://www.liaoxuefeng.com/wiki/896043488296544', note: '边看边敲：每学一个命令就在自己的仓库里跑一遍，别只看' },
       { k: 'video', tag: '查阅', name: '尚硅谷 Git 入门', search: '尚硅谷 Git 入门 教程', est: 120, note: '只看前 2 小时：init/add/commit/push/简单分支', start: '搜到课程后从第一课正课内容开始，跳过导读和资料介绍' },
       { k: 'skip', tag: '跳过', name: 'Git Flow 复杂分支模型、rebase 高阶、submodule、hook 脚本' },
     ],
@@ -171,7 +172,7 @@ Object.assign(CURRICULUM, {
     title: 'Maven',
     res: [
       { k: 'video', tag: '必看', name: '尚硅谷 Maven 基础', search: '尚硅谷 Maven 基础 教程', est: 60, start: '搜到课程后从第一课正课内容开始，跳过导读和资料介绍' },
-      { k: 'doc', tag: '查阅', name: 'how2j Maven 速查', url: 'https://how2j.cn/k/maven/maven-tutorial/1088.html' },
+      { k: 'doc', tag: '查阅', name: 'how2j Maven 速查', url: 'https://how2j.cn/k/maven/maven-tutorial/1088.html', note: '照着敲一遍，别只看' },
       { k: 'skip', tag: '跳过', name: '自定义插件开发、私服搭建、多模块聚合深度配置' },
     ],
     quiz: [
@@ -234,7 +235,7 @@ Object.assign(CURRICULUM, {
   's2:1': {
     title: 'HTTP 与接口基础',
     res: [
-      { k: 'doc', tag: '必看', name: 'MDN：HTTP 基础（方法、请求头、状态码）', url: 'https://developer.mozilla.org/zh-CN/docs/Web/HTTP' },
+      { k: 'doc', tag: '必看', name: 'MDN：HTTP 基础（方法、请求头、状态码）', url: 'https://developer.mozilla.org/zh-CN/docs/Web/HTTP', note: '纯概念类：每天只看 10 分钟，看完立刻用 Postman 调一次验证' },
       { k: 'doc', tag: '练习', name: 'Postman 官方入门文档（边看边调）', url: 'https://learning.postman.com/docs/getting-started/introduction/' },
       { k: 'skip', tag: '跳过', name: 'HTTP/2、HTTP/3 协议细节、TCP 三次握手深度、HTTPS 证书原理' },
     ],
@@ -258,7 +259,7 @@ Object.assign(CURRICULUM, {
     title: 'SpringBoot 写接口',
     res: [
       { k: 'video', tag: '必看', name: '黑马程序员 SpringBoot2 全套（只做图书管理案例）', bv: 'BV19K4y1L7MT', est: 180, note: '别从头看到尾，跟着写一版就够', start: '从第 5 集开始' },
-      { k: 'doc', tag: '查阅', name: 'SpringBoot 官方指南', url: 'https://spring.io/guides' },
+      { k: 'doc', tag: '查阅', name: 'SpringBoot 官方指南', url: 'https://spring.io/guides', note: '官方文档当工具书：只查配置和注解的写法，不用从头看到尾' },
       { k: 'skip', tag: '跳过', name: 'Spring 源码、自动装配深度原理、安全框架、全局异常（后期再加）' },
     ],
     quiz: [
@@ -278,7 +279,7 @@ Object.assign(CURRICULUM, {
     title: 'MyBatis 做 CRUD',
     res: [
       { k: 'video', tag: '必看', name: '黑马 SpringBoot2：MyBatis / Mapper 部分', bv: 'BV19K4y1L7MT', est: 90, note: '同一个视频，跳到 MyBatis 整合那几集', start: '从第 63 集开始（第 60 集是数据库连接基础）' },
-      { k: 'doc', tag: '查阅', name: 'MyBatis 中文文档', url: 'https://mybatis.net.cn/', note: '官方中文文档原地址已返回 404，改用 MyBatis 中文网（已验证能打开）' },
+      { k: 'doc', tag: '查阅', name: 'MyBatis 中文文档', url: 'https://mybatis.net.cn/', note: '官方中文文档原地址已返回 404，改用 MyBatis 中文网（已验证能打开）；当工具书用：只查配置和注解的写法，不用从头看到尾' },
     ],
     quiz: [
       { q: '#{} 和 ${} 的区别是？', o: ['没区别', '#{} 是预编译占位符（防注入），${} 是字符串拼接', '${} 更安全', '#{} 只能用于数字'], a: 1, why: '能用 #{} 就别用 ${}。' },

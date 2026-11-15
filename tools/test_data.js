@@ -42,6 +42,10 @@ ok('三段式时间线', D.PLAN.phases.length === 3 && D.PLAN.phases[0].weeks.le
 ok('回合①必须有产出', /必须有产出/.test(D.PLAN.daily.rounds[0].hint));
 ok('回合③ 10 分钟 LeetCode', /10 分钟做不完/.test(D.PLAN.daily.rounds[2].hint));
 ok('回合④ 投递后改口述稿', /口述稿/.test(D.PLAN.daily.rounds[3].hint));
+ok('回合②按阶段区分', /做题/.test(D.PLAN.daily.rounds[1].hint) && /工具书/.test(D.PLAN.daily.rounds[1].hint) && /复制到项目/.test(D.PLAN.daily.rounds[1].hint));
+ok('回合②含 how2j 和廖雪峰', /how2j/.test(D.PLAN.daily.rounds[1].hint) && /廖雪峰/.test(D.PLAN.daily.rounds[1].hint));
+ok('回合②纯概念类每天 10 分钟', /纯概念类每天只看 10 分钟/.test(D.PLAN.daily.rounds[1].hint));
+ok('砍阶段 3 不砍 TestNG/Rest-Assured/Allure', D.PLAN.rules.some((r) => /不砍 TestNG/.test(r) && /先砍其他阶段 3 内容/.test(r)));
 ok('规则含缓冲日和砍阶段 3', D.PLAN.rules.some((r) => /缓冲日/.test(r)) && D.PLAN.rules.some((r) => /先砍阶段 3/.test(r)));
 ok('S1 IO/多线程只学概念', D.PLAN.stages[0].items[4].includes('只学概念') && D.PLAN.stages[0].items[5].includes('只学概念'));
 ok('S1 简历 11/30', D.PLAN.stages[0].items[8].includes('11 月 30 日'));
@@ -180,6 +184,11 @@ ok('s3:3 已改成 DevTools + Postman', CUR['s3:3'].title.indexOf('DevTools') > 
 ok('s4:3 只做简单题', CUR['s4:3'].title.indexOf('只做简单题') > 0);
 ok('MyBatis 文档不是 404', CUR['s2:3'].res.find((r) => r.k === 'doc').url.startsWith('https://mybatis.net.cn/'));
 ok('TestNG 文档不是 404', CUR['s3:1'].res.find((r) => r.k === 'doc').url.startsWith('https://github.com/cbeust/testng/wiki'));
+ok('S1 廖雪峰改成练习（敲代码）', ['s1:0', 's1:1', 's1:2', 's1:3'].every((id) => { const e = CUR[id].res.find((r) => r.url && r.url.includes('liaoxuefeng.com/wiki/1252599548343744')); return e && e.k === 'practice' && /敲/.test(e.note || ''); }));
+ok('S1:0 有 how2j 在线练习', CUR['s1:0'].res.some((r) => r.url === 'https://how2j.cn/' && r.k === 'practice'));
+ok('SpringBoot/MyBatis 文档当工具书', /工具书/.test(CUR['s2:2'].res.find((r) => r.k === 'doc').note || '') && /工具书/.test(CUR['s2:3'].res.find((r) => r.k === 'doc').note || ''));
+ok('TestNG/Rest-Assured/Allure 示例代码直接跑', ['s3:1', 's3:2', 's3:8'].every((id) => /复制到项目/.test(CUR[id].res.find((r) => r.k === 'doc').note || '')));
+ok('HTTP/测试理论每天 10 分钟', /10 分钟/.test(CUR['s2:1'].res.find((r) => r.k === 'doc').note || '') && /10 分钟/.test(CUR['s3:10'].res.find((r) => r.k === 'doc').note || ''));
 ok('Allure 起始集标明未确认', CUR['s3:8'].res.find((r) => r.k === 'video').start.includes('未确认'));
 ok('IO 从 583 集开始', CUR['s1:4'].res.find((r) => r.k === 'video').start.includes('从第 583 集'));
 ok('IO 跳过提示是 579-582 集', CUR['s1:4'].res.find((r) => r.k === 'video').start.includes('579-582'));
