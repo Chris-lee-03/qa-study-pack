@@ -225,15 +225,61 @@ ok('题库总数 = 各点题数之和', bs.total === keys.reduce((a, k) => a + (
 ok('存档保留题库记录', D.migrate({ bank: { 's1:0#0': { r: 1, w: 2, last: 'wrong', at: '2026-10-01' } } }, '2026-10-04').bank['s1:0#0'].w === 2);
 
 console.log('存档兼容');
-const raw = { days: { '2026-10-01': { rounds: { code: true } } }, stages: { s1: { items: [true, false] } }, reviews: 'x' };
+const raw = { days: { '2026-10-01': { rounds: { code: true } } }, stages: { s1: { items: [true, false], finishedAt: '2026-10-01' } }, reviews: 'x' };
 const mig = D.migrate(raw, '2026-10-04');
 ok('坏字段被修好', Array.isArray(mig.reviews));
 ok('s1 补齐成 9 项', mig.stages.s1.items.length === D.PLAN.stages[0].items.length, mig.stages.s1.items.length);
 ok('保留已有打卡', mig.days['2026-10-01'].rounds.code === true);
-ok('老版本的勾被当成手动完成', mig.stages.s1.items[0].manual === true && mig.stages.s1.items[1].manual === false);
+ok('老版本的勾被当成手动完成', mig.stages.s1.items[0].manual === true && mig.stages.s1.items[0].stageMarked === true && mig.stages.s1.items[1].manual === false);
 ok('老勾的进度算 100%', D.itemProgress(mig.stages.s1.items[0], { est: 60 }).pct === 100);
 ok('空输入返回默认', D.migrate(null).stages.s1.items.length === D.PLAN.stages[0].items.length);
-ok('知识点记录结构完整', Object.keys(D.migrate(null).stages.s1.items[0]).join(',') === 'res,video,quiz,check,practice,manual,recall');
+ok('知识点记录结构完整', Object.keys(D.migrate(null).stages.s1.items[0]).join(',') === 'res,video,quiz,check,practice,manual,stageMarked,recall');
+
+console.log('阶段完成 / 取消');
+ok('空记录带 stageMarked 标记', D.emptyItem().stageMarked === false);
+ok('normalizeItem 保留 stageMarked', D.normalizeItem({ manual: true, stageMarked: true }, { est: 60 }).stageMarked === true);
+
+// 用户手机上的坏状态：9 个布尔 true，finishedAt 已取消 → 进 load 就该被清掉
+const badRaw = { stages: { s1: { items: [true, true, true, true, true, true, true, true, true], finishedAt: null } } };
+const badMig = D.migrate(badRaw, '2026-11-16');
+ok('取消后剩下的批量勾被清掉', badMig.stages.s1.items.every((it) => it.manual === false && it.stageMarked === false));
+ok('清掉后阶段进度回到 0%', D.stageProgress(D.PLAN.stages[0], badMig.stages.s1, curAll).pct === 0 && D.stageProgress(D.PLAN.stages[0], badMig.stages.s1, curAll).finished === false);
+
+// 阶段还标着完成时，布尔勾留下来并记成按钮标的
+const keptRaw = { stages: { s1: { items: [true, false], finishedAt: '2026-11-16' } } };
+const keptMig = D.migrate(keptRaw, '2026-11-16');
+ok('还标着完成时布尔勾留下来', keptMig.stages.s1.items[0].manual === true && keptMig.stages.s1.items[0].stageMarked === true && keptMig.stages.s1.items[1].manual === false);
+
+// migrate 不能把真正学出来的进度清掉（小节进度、清单勾选）
+const realRaw = { stages: { s1: { items: [{ res: { '0': { pct: 50, at: '2026-11-16' } }, video: { url: '', pct: 0, est: 0, lastWatchAt: null }, quiz: { best: 2, tries: 1 }, check: [], practice: { done: true, note: 'x' }, manual: false, recall: true }] }, s4: { items: [{ res: {}, video: { url: '', pct: 0, est: 0, lastWatchAt: null }, quiz: { best: null, tries: 0 }, check: [true, true, false], practice: { done: false, note: '' }, manual: false, recall: false }] } } };
+const realMig = D.migrate(realRaw, '2026-11-16');
+ok('migrate 保留小节进度', realMig.stages.s1.items[0].res['0'].pct === 50);
+ok('migrate 保留测验/实操/复述', realMig.stages.s1.items[0].quiz.best === 2 && realMig.stages.s1.items[0].practice.done === true && realMig.stages.s1.items[0].recall === true);
+ok('migrate 保留清单勾选', realMig.stages.s4.items[0].check.join(',') === 'true,true,false');
+
+// 标记 → 取消一整套：自己过的两项不动，批量标的恢复未完成
+const stM = D.defaultState('2026-11-16');
+stM.stages.s1.items[0].quiz.best = 2; stM.stages.s1.items[0].practice.done = true; stM.stages.s1.items[0].recall = true;
+stM.stages.s1.items[1].manual = true;              // 自己逐项勾的
+stM.stages.s1.items[2].quiz.best = 1;              // 只做了一半测验
+ok('不存在的阶段不处理', D.markStageDone(stM, 'sx', '2026-11-16', curAll) === false && D.cancelStageDone(stM, 'sx', curAll) === false);
+ok('标记阶段完成', D.markStageDone(stM, 's1', '2026-11-16', curAll) === true && stM.stages.s1.finishedAt === '2026-11-16');
+ok('标记后全部手动完成', stM.stages.s1.items.every((it) => it.manual === true));
+ok('自己勾过的那项没打批量记号', stM.stages.s1.items[1].stageMarked === false);
+ok('其余项打了批量记号', stM.stages.s1.items[0].stageMarked === true && stM.stages.s1.items.slice(2).every((it) => it.stageMarked === true));
+ok('标记后阶段进度 100%', D.stageProgress(D.PLAN.stages[0], stM.stages.s1, curAll).pct === 100);
+ok('取消阶段完成', D.cancelStageDone(stM, 's1', curAll) === true && stM.stages.s1.finishedAt === null);
+ok('取消后批量标的恢复未完成', stM.stages.s1.items.slice(2).every((it) => it.manual === false && it.stageMarked === false));
+ok('取消后自己过的两项还过着', D.itemProgress(stM.stages.s1.items[0], curAll('s1:0')).done === true && stM.stages.s1.items[1].manual === true);
+ok('取消后半道测验还在', stM.stages.s1.items[2].quiz.best === 1);
+ok('取消后阶段进度回到真实值', D.stageProgress(D.PLAN.stages[0], stM.stages.s1, curAll).pct === 23 && D.stageProgress(D.PLAN.stages[0], stM.stages.s1, curAll).done === 2);
+
+// 用户完整流程：坏状态进 load 被清掉 → 再点一次标记 → 再取消 → 全干净
+const flow = D.migrate(badRaw, '2026-11-16');
+D.markStageDone(flow, 's1', '2026-11-16', curAll);
+ok('坏状态清掉后重新标记仍可用', flow.stages.s1.finishedAt === '2026-11-16' && flow.stages.s1.items.every((it) => it.manual === true));
+D.cancelStageDone(flow, 's1', curAll);
+ok('再取消后全部干净', flow.stages.s1.finishedAt === null && flow.stages.s1.items.every((it) => it.manual === false && it.stageMarked === false));
 
 console.log('');
 console.log(fail === 0 ? `全部通过：${pass} 项` : `${pass} 项通过，${fail} 项失败`);

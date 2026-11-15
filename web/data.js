@@ -265,6 +265,7 @@ function emptyItem(est) {
     check: [],
     practice: { done: false, note: '' },
     manual: false,
+    stageMarked: false,                        // 手动完成是「标记阶段完成」按钮批量标的：取消阶段完成时只清这些，自己逐项勾过的不动
     recall: false,                             // 不看资料能独立做出来：过了的硬门槛
   };
 }
@@ -273,16 +274,26 @@ function normalizeItem(rec, cur) {
   const it = emptyItem(cur && cur.est);
   if (!rec || typeof rec !== 'object') return it;
 
-  // 小节进度：按 cur.res 的下标来
+  // 小节进度：按 cur.res 的下标来；没传 cur（比如 migrate）时原样保留，别把已有的进度清掉
   const res = rec.res && typeof rec.res === 'object' && !Array.isArray(rec.res) ? rec.res : {};
-  ((cur && cur.res) || []).forEach((r, i) => {
-    if (r.k !== 'video') return;
-    const old = res[String(i)] || {};
-    it.res[String(i)] = {
-      pct: Math.min(100, Math.max(0, Number(old.pct) || 0)),
-      at: typeof old.at === 'string' ? old.at : null,
-    };
-  });
+  if (cur && cur.res) {
+    cur.res.forEach((r, i) => {
+      if (r.k !== 'video') return;
+      const old = res[String(i)] || {};
+      it.res[String(i)] = {
+        pct: Math.min(100, Math.max(0, Number(old.pct) || 0)),
+        at: typeof old.at === 'string' ? old.at : null,
+      };
+    });
+  } else {
+    Object.keys(res).forEach((k) => {
+      const old = res[k] || {};
+      it.res[k] = {
+        pct: Math.min(100, Math.max(0, Number(old.pct) || 0)),
+        at: typeof old.at === 'string' ? old.at : null,
+      };
+    });
+  }
 
   const v = rec.video && typeof rec.video === 'object' ? rec.video : {};
   it.video = {
@@ -298,11 +309,15 @@ function normalizeItem(rec, cur) {
 
   const q = rec.quiz && typeof rec.quiz === 'object' ? rec.quiz : {};
   it.quiz = { best: q.best == null ? null : Math.max(0, Number(q.best) || 0), tries: Math.max(0, Number(q.tries) || 0) };
+  // 没传 cur 时也别把清单勾选清掉（migrate 走这里）
   const total = cur && cur.check ? cur.check.length : 0;
-  it.check = new Array(total).fill(false).map((_, i) => !!(rec.check && rec.check[i]));
+  it.check = total
+    ? new Array(total).fill(false).map((_, i) => !!(rec.check && rec.check[i]))
+    : (Array.isArray(rec.check) ? rec.check.map(Boolean) : []);
   const p = rec.practice && typeof rec.practice === 'object' ? rec.practice : {};
   it.practice = { done: !!p.done, note: typeof p.note === 'string' ? p.note : '' };
   it.manual = !!rec.manual;
+  it.stageMarked = !!rec.stageMarked;
   it.recall = !!rec.recall;
   return it;
 }
@@ -390,6 +405,42 @@ function overallProgress(state, curMap) {
     }
   });
   return { done: Math.round(sum / 100 * 10) / 10, total, all, pct: total ? Math.round(sum / total) : 0 };
+}
+
+/* ---------------- 阶段完成 / 取消 ---------------- */
+
+/** 点「标记阶段完成」：记完成日期；本阶段里还没手动过的知识点记成手动完成，并打上“按钮标的”记号。
+ * 自己已经逐项勾过（manual 但没记号）的、以及测验/实操/清单这些真进度，原样不动。
+ */
+function markStageDone(state, stageId, today, curMap) {
+  const stage = PLAN.stages.find((s) => s.id === stageId);
+  const st = state.stages && state.stages[stageId];
+  if (!stage || !st) return false;
+  st.finishedAt = today || todayKey();
+  st.items = stage.items.map((_, i) => {
+    const cur = curMap ? curMap(stageId + ':' + i) : null;
+    const it = normalizeItem(st.items[i], cur);
+    if (!it.manual) { it.manual = true; it.stageMarked = true; }
+    return it;
+  });
+  return true;
+}
+
+/** 取消「阶段完成」：清掉完成日期；只把按钮批量标的那几项恢复未完成。
+ * 自己逐项勾过、做过测验/实操/清单的，原样保留；杀后台重开也不会再变回去（脏数据在 migrate 里已经清过）。
+ */
+function cancelStageDone(state, stageId, curMap) {
+  const stage = PLAN.stages.find((s) => s.id === stageId);
+  const st = state.stages && state.stages[stageId];
+  if (!stage || !st) return false;
+  st.finishedAt = null;
+  st.items = stage.items.map((_, i) => {
+    const cur = curMap ? curMap(stageId + ':' + i) : null;
+    const it = normalizeItem(st.items[i], cur);
+    if (it.stageMarked) { it.manual = false; it.stageMarked = false; }
+    return it;
+  });
+  return true;
 }
 
 /* ---------------- B 站链接 ---------------- */
@@ -641,10 +692,16 @@ function migrate(raw, today) {
       const cur = raw.stages[s.id] && typeof raw.stages[s.id] === 'object' ? raw.stages[s.id] : {};
       const old = Array.isArray(cur.items) ? cur.items : [];
       st.stages[s.id] = {
-        // 老版本存的是 true/false，这里转成知识点记录：勾过的当成手动完成
+        // 布尔值只可能是旧版「标记阶段完成」按钮批量写进去的（正常逐项记录都是对象）：
+        // 阶段还标着完成 → 留下来，并记成按钮标的，取消时能清掉；
+        // 阶段已经取消（finishedAt 为空）→ 这是取消后剩下的脏数据，直接清掉；
+        // 布尔值本身不带测验/实操/清单记录，清掉不会丢真正学出来的进度。
         items: s.items.map((_, i) => {
           const rec = old[i];
-          if (typeof rec === 'boolean') return Object.assign(emptyItem(), { manual: rec });
+          if (typeof rec === 'boolean') {
+            if (rec && isDay(cur.finishedAt)) return Object.assign(emptyItem(), { manual: true, stageMarked: true });
+            return emptyItem();
+          }
           return normalizeItem(rec);
         }),
         startedAt: isDay(cur.startedAt) ? cur.startedAt : null,
@@ -660,7 +717,7 @@ if (typeof module !== 'undefined' && module.exports) {
   module.exports = {
     PLAN, pad2, dateKey, todayKey, parseDay, addDays, daysBetween, daysUntil, fmtCN,
     emptyDay, dayDone, doneCount, calcStreak, weekStats,
-    emptyItem, normalizeItem, itemProgress, videoRes, videoPct, stageProgress, overallProgress, KP_DONE,
+    emptyItem, normalizeItem, itemProgress, videoRes, videoPct, stageProgress, overallProgress, markStageDone, cancelStageDone, KP_DONE,
     bvFromText, biliSearchUrl, biliVideoUrl, biliPlayerUrl, pctFromMinutes, resLink,
     flatQuestions, bankStats, markAnswer, pickQuestions,
     nextReviewDate, reviewDue, shouldStopLoss, appStats, parseCsvList, buildIcs, icsEscape,

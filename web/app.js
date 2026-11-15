@@ -670,9 +670,14 @@ document.addEventListener('click', (ev) => {
   if (finishBtn) {
     const id = finishBtn.dataset.finish;
     const s = state.stages[id];
-    s.finishedAt = s.finishedAt ? null : today();
-    if (s.finishedAt) { s.items = s.items.map(() => true); }
-    save(); render(); toast(s.finishedAt ? '阶段标记完成' : '已取消完成标记');
+    if (!s) return;
+    if (s.finishedAt) {
+      cancelStageDone(state, id, curMapFn());
+      save(); render(); toast('已取消完成标记');
+    } else {
+      markStageDone(state, id, today(), curMapFn());
+      save(); render(); toast('阶段标记完成');
+    }
     return;
   }
 
