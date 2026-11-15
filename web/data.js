@@ -5,38 +5,39 @@ const PLAN = {
   title: '接口自动化 / 测开实习 · 学习包',
   goal: '拿到第一份垂直技术实习：接口自动化测试 / 初级测试开发',
   rules: [
-    '单次学习 20-30 分钟就休息，回合之间彻底离开屏幕',
-    '优先敲代码，拒绝长时间刷视频',
+    '单次连续学习不超过 30 分钟，回合之间休息 5 分钟',
+    '回合①必须有产出（能跑的代码或提交记录），不能只看视频；阶段 1 看视频并跟着敲，阶段 2 起直接写项目代码，视频只在卡住时看',
     '状态差的日子：敲 15 分钟代码也算当日完成，不彻底躺平',
-    '每周复盘一次，每周留 1 个缓冲日；周末用 2–3 小时整块时间做项目',
-    '投递不排在最后：第 50 天（2027-01-04）先投小公司 / 日常实习，2 月 1 日第二批',
+    '每周 6 天学习 + 1 个缓冲日，缓冲日只补漏和周复盘，不学新内容；周末用 2–3 小时整块时间只做项目',
+    '进度落后时先砍阶段 3，不挤阶段 2；LeetCode 10 分钟做不完就先看答案再默写，周末补做',
+    '投递不排在最后：第 50 天（2027-01-04）先投小公司 / 日常实习练面试拿反馈，2 月 1 日第二批（春招）',
   ],
   daily: {
     rounds: [
-      { id: 'code', label: '回合① 看视频 + 跟着敲', hint: '视频写什么就敲什么，跑通了再改个数值试试；最重要，优先保证', minutes: 40 },
+      { id: 'code', label: '回合① 动手写代码', hint: '阶段 1 看视频并跟着敲；阶段 2 起直接写项目代码，视频只在卡住时看；必须有产出（能跑的代码或提交记录），不能只看视频', minutes: 40 },
       { id: 'doc', label: '回合② 看文档', hint: '官方文档优先，少看长视频', minutes: 20 },
-      { id: 'quiz', label: '回合③ 八股 + 算法', hint: '八股 10 分钟 + LeetCode 1 题（只做简单题）', minutes: 20 },
-      { id: 'test', label: '回合④ 测试核心', hint: '从第 1 周开始，每天一件小事，轮换用例设计 / HTTP / SQL / Linux / Postman', minutes: 10, tasks: ['第 1 天 用例设计：给登录接口写 3 条用例（账号密码都对→登录成功；密码错→提示密码错误；用户名空着→提示用户名不能为空），写备忘录里就行', '第 2 天 HTTP：按 F12 打开浏览器开发者工具，切到“网络”，刷新任意网页，看一条请求的状态码是 200 还是 404', '第 3 天 SQL：打开 sqlbolt.com 做第 1 课，写一条 SELECT 查询', '第 4 天 Linux：打开电脑终端，敲 pwd、ls、cd 这 3 条命令看看结果', '第 5 天 Postman：打开 Postman，对 https://jsonplaceholder.typicode.com/posts/1 发一个 GET 请求，看返回的 JSON 和状态码 200'] },
+      { id: 'quiz', label: '回合③ 八股 + 算法', hint: '八股 10 分钟 + LeetCode 简单题 1 道 10 分钟；10 分钟做不完就先看答案再默写，周末补做', minutes: 20 },
+      { id: 'test', label: '回合④ 测试核心', hint: '从第 1 周开始，每天一件小事，轮换用例设计 / HTTP / SQL / Linux / Postman；1/4 投递开始后改为口述稿和面试题练习', minutes: 10, tasks: ['第 1 天 用例设计：给登录接口写 3 条用例（账号密码都对→登录成功；密码错→提示密码错误；用户名空着→提示用户名不能为空），写备忘录里就行', '第 2 天 HTTP：按 F12 打开浏览器开发者工具，切到“网络”，刷新任意网页，看一条请求的状态码是 200 还是 404', '第 3 天 SQL：打开 sqlbolt.com 做第 1 课，写一条 SELECT 查询', '第 4 天 Linux：打开电脑终端，敲 pwd、ls、cd 这 3 条命令看看结果', '第 5 天 Postman：打开 Postman，对 https://jsonplaceholder.typicode.com/posts/1 发一个 GET 请求，看返回的 JSON 和状态码 200'] },
     ],
     badDayMinutes: 15,
     badDayRule: '状态极差的日子只完成回合①的 15 分钟，也算今天完成',
   },
   stages: [
     {
-      id: 's1', no: 1, name: 'JavaSE 基础 + Git + Maven', weeks: 4,
+      id: 's1', no: 1, name: 'JavaSE 基础 + Git + Maven', weeks: 3,
       items: [
         'Java 基础语法：变量、分支、循环、数组',
         '面向对象：类与对象、封装、继承、多态、抽象类、接口',
         '集合框架：ArrayList、LinkedList、HashMap、HashSet（重点）',
         '异常处理 try-catch-finally',
-        'IO 简单了解，不深挖 NIO',
-        '多线程只学基础使用（重点：测开 / 后端共用八股）',
+        'IO（只学概念），不深挖 NIO',
+        '多线程（只学概念；重点：测开 / 后端共用八股）',
         'Git：init / add / commit / push / 简单分支，代码传 Gitee',
         'Maven：看懂 pom.xml、引入依赖、刷新依赖',
-        '简历初版：先写一版，一页纸，12 月 20 日前完成',
+        '简历初版：先写一版，一页纸，11 月 30 日前完成，之后每周改一次',
       ],
       skip: ['JVM 底层', '并发锁 / JUC 源码', '高级 IO', 'GUI / Swing / NIO'],
-      deliverable: '学生信息管理控制台项目（增删改查），托管到 Gitee',
+      deliverable: '学生信息管理控制台项目（增删改查），12 月 6 日前完成，托管到 Gitee',
       pass: '能独立写类、用集合完成增删改查、把代码提交到 Gitee',
     },
     {
@@ -54,7 +55,7 @@ const PLAN = {
       pass: '自己写的接口 Postman 调通，数据库数据正确变更',
     },
     {
-      id: 's3', no: 3, name: '接口自动化核心技术栈', weeks: 4,
+      id: 's3', no: 3, name: '接口自动化核心技术栈', weeks: null,
       items: [
         '测试基础：测试用例、等价类、边界值、场景法、缺陷报告（看懂即可）',
         'TestNG：断言、分组、依赖、参数化、testng.xml（JUnit5 只了解差异）',
@@ -70,18 +71,18 @@ const PLAN = {
         'UI 自动化入门：Selenium 或 Playwright 入门介绍（只做入门）',
       ],
       skip: ['Selenium UI 自动化（只做入门介绍）', '高级压测', 'K8s', '复杂 Docker 编排'],
-      deliverable: '针对阶段 2 的图书管理接口写一整套自动化脚本：正常场景 + 异常入参 + JWT，可批量执行出报告，Gitee 开源。最核心的实操：先按接口文档写用例表（等价类 / 边界值）→ Rest-Assured + TestNG 分层 → SQL 校验数据库写入 → 一条命令跑完 → Allure 报告 → 接 CI → 故意埋 5–10 个 bug 验证用例能抓住它们，写成 bug 报告',
+      deliverable: '针对阶段 2 的图书管理接口写一整套自动化脚本：正常场景 + 异常入参 + JWT，可批量执行出报告，Gitee 开源。最核心的实操：先按接口文档写用例表（等价类 / 边界值）→ Rest-Assured + TestNG 分层 → SQL 校验数据库写入 → 一条命令跑完 → Allure 报告 → 接 CI → 故意埋 5–10 个 bug 验证用例能抓住它们，写成 bug 报告。Rest-Assured 小脚本 1/3 前先出雏形（覆盖 2–3 个接口、10–15 条用例），其余在 1/31 前补齐',
       pass: '新增一个业务接口，能独立配套写出自动化脚本',
     },
     {
       id: 's4', no: 4, name: '工程化 + 八股 + 刷题（边投边补）', weeks: 4,
       items: [
-        'CI/CD 概念：Jenkins / GitLab-CI 是做什么的，懂概念即可',
+        'CI/CD 概念：懂一次构建流程；实际接 GitHub Actions 跑一次流水线',
         '八股：Java 基础与集合、MySQL 索引事务、HTTP、SpringBoot、Redis',
         'JVM 只背 3–5 个高频考点，跳过源码深度解析',
-        'LeetCode 只做简单题，每天 1–2 道，坚持 2 周（别为刷满停项目）',
-        '项目复盘：整理两个项目的踩坑与 bug 排查过程，准备口述素材',
-        '简历初版 + Gitee 仓库清理 + README 写清怎么跑',
+        'LeetCode 只做简单题，每天 1 道（回合③ 10 分钟做不完就先看答案再默写，周末补做）',
+        '项目复盘：整理两个项目的踩坑与 bug 排查过程，写两份 3 分钟口述稿',
+        '简历 + 仓库整理：一页简历、两个项目、README 写清怎么跑怎么测',
       ],
       skip: ['Spring 源码', 'JVM 调优源码', '分布式 / 微服务 / 消息队列'],
       deliverable: '简历初版 + 两个干净的项目仓库',
@@ -92,9 +93,9 @@ const PLAN = {
       items: [
         '项目小优化：测试报告输出、异常捕获完善',
         '录一段 3 分钟屏幕演示，用来讲项目',
-        '模拟面试：对着简历自问自答，重点练讲项目',
-        '投递：自动化测试 + 测试开发实习，一批次 30-50 家',
-        '内推优先：学长学姐、老师、同学、技术群',
+        '模拟面试：每周至少 1 次模拟面试，对着简历自问自答，重点练讲项目',
+        '投递：自动化测试 + 测试开发实习；1/4 第一批（小公司 / 日常实习，练面试拿反馈），2/1 第二批（春招，30–50 家）',
+        '内推优先：学长学姐、老师、同学、技术群，至少问 5 次',
         'JD 筛选：必须写代码、写接口脚本；避开纯手工点点点的伪实习',
         '每次面试后 24 小时内补上被问倒的那个点',
       ],
@@ -103,12 +104,47 @@ const PLAN = {
       pass: '至少一次真实面试走完全程，并拿到 offer',
     },
   ],
+  phases: [
+    {
+      id: 'p1', title: '第一段：11/16–1/3（做出能放简历的东西）', range: '2026-11-16 ~ 2027-01-03',
+      goal: 'Java 基础、图书管理后端（自己写 CRUD）、一个 10–15 条用例的 Rest-Assured 小脚本；11/16 到 1/4 共 49 天，每天 90 分钟约 73 小时',
+      weeks: [
+        { week: 1, range: '11/16–11/22', items: '1-1 基础语法与数组、1-7 Git' },
+        { week: 2, range: '11/23–11/29', items: '1-2 面向对象、1-3 集合；11/30 前出简历初稿' },
+        { week: 3, range: '11/30–12/6', items: '1-4 异常、1-5 IO（只学概念）、1-6 多线程（只学概念）、1-8 Maven；完成学生信息管理控制台项目并放 Gitee' },
+        { week: 4, range: '12/7–12/13', items: '2-1 MySQL、2-2 HTTP + Postman' },
+        { week: 5, range: '12/14–12/20', items: '2-3 SpringBoot、2-4 MyBatis' },
+        { week: 6, range: '12/21–12/27', items: '2-5 图书管理后端（自己写 CRUD，含参数校验、统一返回格式、全局异常处理）、2-6 SQL 多表查询；12/27 为检查点，没做完就砍功能' },
+        { week: 7, range: '12/28–1/3', items: '3-1 用例设计、3-2 TestNG、3-3 Rest-Assured；覆盖 2–3 个接口写 10–15 条用例；更新简历放上项目和仓库' },
+      ],
+    },
+    {
+      id: 'p2', title: '第二段：1/4–1/31（第一批投递，同时补项目）', range: '2027-01-04 ~ 2027-01-31',
+      goal: '1/4 起投小公司和日常实习，目的是练面试、拿反馈，不指望拿 offer',
+      items: [
+        '补齐项目：脚本分层（3-9）、SQL 校验数据库写入、埋 5–10 个 bug 并写成 bug 单、Allure 报告、一条命令跑完（3-10）、测试理论（3-11）',
+        '1/17 根据面试反馈复盘，调整后面的重点',
+      ],
+    },
+    {
+      id: 'p3', title: '第三段：2/1–3/30（春招主战场）', range: '2027-02-01 ~ 2027-03-30',
+      goal: '2/1 第二批投递（春招），投 30–50 家，同时找内推（至少问 5 次）',
+      items: [
+        '接 CI（GitHub Actions）；Linux、抓包、Docker、JMeter、Redis 只做入门，时间不够先砍 Docker',
+        '写两份 3 分钟口述稿，录 3 分钟演示',
+        '每周至少 1 次模拟面试；每次真实面试后 24 小时内复盘',
+        '整理简历和仓库：一页简历、两个项目、README 写清怎么跑怎么测',
+      ],
+    },
+  ],
   milestones: [
-    { date: '2026-12-20', label: '简历初稿完成', kind: 'check' },
-    { date: '2027-01-04', label: '第一批投递：小公司 / 日常实习', kind: 'hard' },
-    { date: '2027-02-01', label: '第二批投递（春招）', kind: 'hard' },
-    { date: '2027-03-31', label: '还没 offer → 降到功能测试 / 外包 / 甲方实习', kind: 'stop' },
-    { date: '2027-05-31', label: '还没有 offer → 同时启动第二条路（考公 / 事业单位 / 国企）', kind: 'stop' },
+    { date: '2026-11-30', label: '简历初稿完成（之后每周改一次）', kind: 'check' },
+    { date: '2026-12-27', label: '检查点：图书管理后端没做完就砍功能', kind: 'check' },
+    { date: '2027-01-04', label: '第一批投递：小公司 / 日常实习（练面试、拿反馈，不指望拿 offer）', kind: 'hard' },
+    { date: '2027-01-17', label: '根据面试反馈复盘，调整后面的重点', kind: 'check' },
+    { date: '2027-02-01', label: '第二批投递（春招），投 30–50 家 + 内推至少问 5 次', kind: 'hard' },
+    { date: '2027-03-31', label: '还没 offer → 降到功能测试，但只接受有自动化机会的岗位；入职 3 个月内必须开始写脚本，否则继续投测开或初级开发', kind: 'stop' },
+    { date: '2027-05-31', label: '还没有 offer → 同时启动第二条路（考公 / 事业单位 / 国企）；本周就查目标岗位的报名和考试时间，只记日期，不用现在备考', kind: 'stop' },
   ],
   review: {
     everyWeeks: 1,
@@ -509,13 +545,13 @@ function icsStamp(key, hhmm) {
 }
 
 /**
- * 生成一个每天重复的学习提醒（默认 20 周，周一到周五）。
+ * 生成一个每天重复的学习提醒（默认 19 周，周一到周五；覆盖 11/16–3/30 的学习期）。
  * @param {string} startKey 开始日期 YYYY-MM-DD
  * @param {string} hhmm 提醒时间 HH:MM
  * @param {number} minutes 时长
  */
 function buildIcs(startKey, hhmm, minutes, summary) {
-  const weeks = 20;
+  const weeks = 19;
   const endKey = addDays(startKey, weeks * 7);
   const start = icsStamp(startKey, hhmm);
   const endMinutes = Number(hhmm.split(':')[0]) * 60 + Number(hhmm.split(':')[1]) + Number(minutes || 30);
@@ -533,7 +569,7 @@ function buildIcs(startKey, hhmm, minutes, summary) {
     'DTEND:' + startKey.replace(/-/g, '') + 'T' + eh + em + '00',
     'RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR;UNTIL=' + endKey.replace(/-/g, '') + 'T235959',
     'SUMMARY:' + icsEscape(summary || '学习回合：打开 IDE 先敲代码'),
-    'DESCRIPTION:' + icsEscape('回合① 看视频 + 跟着敲 40min → 休息 → 回合② 看文档 20min → 回合③ 八股+算法 20min → 回合④ 测试核心 10min。状态差就只做 15 分钟代码。'),
+    'DESCRIPTION:' + icsEscape('回合① 动手写代码 40min → 休息 → 回合② 看文档 20min → 回合③ 八股+算法 20min → 回合④ 测试核心 10min。状态差就只做 15 分钟代码。'),
     'BEGIN:VALARM',
     'TRIGGER:-PT5M',
     'ACTION:DISPLAY',

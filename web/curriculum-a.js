@@ -104,7 +104,7 @@ Object.assign(CURRICULUM, {
   },
 
   's1:4': {
-    title: 'IO（简单了解）',
+    title: 'IO（只学概念）',
     res: [
       { k: 'video', tag: '必看', name: '尚硅谷 Java 入门：IO 流（只看到缓冲流）', bv: 'BV1Kb411W75N', est: 45, note: '看完 FileReader/BufferedReader 就够了', start: '从第 413 集开始' },
       { k: 'skip', tag: '跳过', name: 'NIO、Netty、序列化框架、文件锁' },
@@ -121,7 +121,7 @@ Object.assign(CURRICULUM, {
   },
 
   's1:5': {
-    title: '多线程（只学基础使用）',
+    title: '多线程（只学概念）',
     res: [
       { k: 'video', tag: '必看', name: '尚硅谷 Java 入门：多线程基础（Thread / Runnable / sleep）', bv: 'BV1Kb411W75N', est: 45, note: '只看基础那几集', start: '从第 583 集开始' },
       { k: 'skip', tag: '跳过', name: 'JUC 全套、AQS、锁源码、线程池源码、并发容器' },
@@ -189,14 +189,14 @@ Object.assign(CURRICULUM, {
   's1:8': {
     title: '简历初版',
     res: [
-      { k: 'doc', tag: '必看', name: '简历写作要点：一页纸、写项目不写课程、每个项目写清技术栈和结果', note: '先写一版，不用完美，12 月 20 日前完成初稿' },
+      { k: 'doc', tag: '必看', name: '简历写作要点：一页纸、写项目不写课程、每个项目写清技术栈和结果', note: '先写一版，不用完美，11 月 30 日前完成初稿，之后每周改一次' },
       { k: 'skip', tag: '跳过', name: '花里胡哨的模板、写满两页、堆砌课程名' },
     ],
     check: [
       '一页纸，不超过一页',
       '写了 2–3 个项目（学生信息管理、图书管理后端、接口自动化），每个项目写清技术栈和做了什么',
       '技能栏只写真的会用的（Java / MySQL / SpringBoot / 接口自动化）',
-      '12 月 20 日前完成初稿',
+      '11 月 30 日前完成初稿，之后每周改一次',
     ],
     practice: {
       task: '按上面清单写一版简历，导出 PDF。',
@@ -278,7 +278,7 @@ Object.assign(CURRICULUM, {
     title: 'MyBatis 做 CRUD',
     res: [
       { k: 'video', tag: '必看', name: '黑马 SpringBoot2：MyBatis / Mapper 部分', bv: 'BV19K4y1L7MT', est: 90, note: '同一个视频，跳到 MyBatis 整合那几集', start: '从第 63 集开始（第 60 集是数据库连接基础）' },
-      { k: 'doc', tag: '查阅', name: 'MyBatis 官方中文文档', url: 'https://mybatis.org/mybatis-3/zh/index.html' },
+      { k: 'doc', tag: '查阅', name: 'MyBatis 中文文档', url: 'https://mybatis.net.cn/', note: '官方中文文档原地址已返回 404，改用 MyBatis 中文网（已验证能打开）' },
     ],
     quiz: [
       { q: '#{} 和 ${} 的区别是？', o: ['没区别', '#{} 是预编译占位符（防注入），${} 是字符串拼接', '${} 更安全', '#{} 只能用于数字'], a: 1, why: '能用 #{} 就别用 ${}。' },

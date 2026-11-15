@@ -210,6 +210,18 @@ function renderPlan() {
     <div class="card-sub">40 个知识点（39 个计分 + 1 个里程碑）的平均完成度（实操 60% + 测试 20% + 复述 20%，视频不计分）</div>
   </div>`));
 
+  if (PLAN.phases) {
+    let phHtml = '<div class="card"><div class="card-title">时间线（三段）</div>';
+    PLAN.phases.forEach((ph) => {
+      phHtml += `<div class="mini-block"><div class="mini-title">${ph.title}</div><div class="card-sub">${ph.range} · ${ph.goal}</div>`;
+      (ph.weeks || []).forEach((w) => { phHtml += `<div class="mini-text">第 ${w.week} 周 ${w.range}：${w.items}</div>`; });
+      (ph.items || []).forEach((x) => { phHtml += `<div class="mini-text">· ${x}</div>`; });
+      phHtml += '</div>';
+    });
+    phHtml += '</div>';
+    box.appendChild(el(phHtml));
+  }
+
   PLAN.stages.forEach((s) => {
     const saved = state.stages[s.id] || { items: [] };
     const pr = stageProgress(s, saved, curMapFn());
@@ -220,7 +232,7 @@ function renderPlan() {
         <div class="stage-main">
           <div class="stage-name">${s.name}</div>
           <div class="bar small"><i style="width:${pr.pct}%"></i></div>
-          <div class="card-sub">${pr.done}/${pr.items} 个知识点过了 · 进度 ${pr.pct}% · 计划不超过 ${s.weeks} 周${pr.finished ? ' · 已完成' : ''}</div>
+          <div class="card-sub">${pr.done}/${pr.items} 个知识点过了 · 进度 ${pr.pct}% · ${s.weeks ? '计划不超过 ' + s.weeks + ' 周' : '按上面三段走'}${pr.finished ? ' · 已完成' : ''}</div>
         </div>
         <div class="chev">${open ? '▾' : '▸'}</div>
       </button>
@@ -838,7 +850,7 @@ function boot() {
     if (hhmm === state.settings.remindAt && 'Notification' in window && Notification.permission === 'granted') {
       if (sessionStorage.getItem('notified-' + today()) !== '1') {
         sessionStorage.setItem('notified-' + today(), '1');
-        new Notification('学习回合', { body: '打开 IDE，先看视频跟着敲 40 分钟' });
+        new Notification('学习回合', { body: '打开 IDE，回合①先动手写 40 分钟代码' });
       }
     }
   }, 30000);

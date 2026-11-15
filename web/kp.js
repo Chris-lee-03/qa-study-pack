@@ -81,7 +81,7 @@ function openKpSheet(sid, idx) {
   body.appendChild(el(`<div class="card">
     <div class="card-title">${cur && cur.title ? cur.title : stage.items[idx]}</div>
     <div class="card-sub">${stage.items[idx]}</div>
-    <div class="card-sub">阶段 ${stage.no} · 计划不超过 ${stage.weeks} 周</div>
+    <div class="card-sub">阶段 ${stage.no} · ${stage.weeks ? '计划不超过 ' + stage.weeks + ' 周' : '按时间线三段走'}</div>
   </div>`));
 
   /* ---- ① 资源，按小节分开 ---- */

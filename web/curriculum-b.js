@@ -33,7 +33,7 @@ Object.assign(CURRICULUM, {
     title: 'TestNG（注解 / 断言 / 数据驱动）',
     res: [
       { k: 'video', tag: '必看', name: '云朵拿铁_ TestNG 实战（前半部分，先跳过 Allure）', bv: 'BV1G38iz2ErT', est: 90, start: '从第 2 集开始' },
-      { k: 'doc', tag: '查阅', name: 'TestNG 官方文档', url: 'https://testng.org/doc/documentation-main.html' },
+      { k: 'doc', tag: '查阅', name: 'TestNG 官方文档（GitHub Wiki）', url: 'https://github.com/cbeust/testng/wiki', note: '旧文档页已返回 404，改用官方 GitHub Wiki（已验证能打开）' },
       { k: 'skip', tag: '跳过', name: '高级监听器、复杂分组策略（后期再补）' },
     ],
     quiz: [
@@ -184,7 +184,7 @@ Object.assign(CURRICULUM, {
     title: 'Allure 报告 + 脚本分层',
     res: [
       { k: 'doc', tag: '必看', name: 'Allure 官方文档（Reports 部分）', url: 'https://docs.qameta.io/allure/' },
-      { k: 'video', tag: '查阅', name: '云朵拿铁_ TestNG 实战（后半段：Allure 集成）', bv: 'BV1G38iz2ErT', est: 60, start: '从第 4 集开始（推断：5 集标题都一样，如果第 4 集还是 TestNG 就继续往后找；视频总长 96.5 分钟）' },
+      { k: 'video', tag: '查阅', name: '云朵拿铁_ TestNG 实战（后半段：Allure 集成）', bv: 'BV1G38iz2ErT', est: 60, start: '从第 4 集开始（未确认，是推断：5 集标题都一样，查不到 Allure 从哪集开始，如果第 4 集还是 TestNG 就继续往后找；视频总长 96.5 分钟）' },
       { k: 'skip', tag: '跳过', name: '过度设计框架（自研断言引擎、UI 封装层）' },
     ],
     quiz: [
@@ -268,7 +268,7 @@ Object.assign(CURRICULUM, {
   's4:0': {
     title: 'CI/CD 概念',
     res: [
-      { k: 'video', tag: '查阅', name: 'Jenkins / GitLab-CI 是干嘛的（懂概念即可）', search: 'Jenkins 入门 CI CD 是什么 流程', est: 30, start: '搜到课程后从第一课正课内容开始，跳过导读和资料介绍' },
+      { k: 'video', tag: '查阅', name: 'CI/CD 入门：Jenkins / GitHub Actions 是干嘛的（懂概念即可）', search: 'Jenkins 入门 CI CD 是什么 流程', est: 30, start: '搜到课程后从第一课正课内容开始，跳过导读和资料介绍' },
       { k: 'skip', tag: '跳过', name: '本地完整搭建 Jenkins 集群、Pipeline 高级语法' },
     ],
     check: [
@@ -291,6 +291,7 @@ Object.assign(CURRICULUM, {
       'JVM 只背 3–5 个高频考点，跳过源码深度解析',
       '计算机网络基础能说清 TCP 三次握手、HTTP 与 HTTPS 区别',
       '每个答案都能举一个自己项目里的例子',
+      '八股每天只背 10 分钟（回合③），不单独加时间',
     ],
   },
 
@@ -316,9 +317,9 @@ Object.assign(CURRICULUM, {
       { k: 'skip', tag: '跳过', name: '中等题、困难题、竞赛题、DP 高阶' },
     ],
     check: [
-      '每天 1–2 道简单题，坚持 2 周',
+      '每天 1 道简单题，坚持 2 周',
       '简单题能在 15 分钟内写完并一次通过',
-      '一道题先自己想 30 分钟，再看答案',
+      '一道题先自己想 10 分钟，做不完就先看答案再默写，周末补做',
       '按类型整理笔记（数组 / 链表 / 哈希表 / 字符串 / 栈与队列）',
     ],
   },
@@ -331,7 +332,7 @@ Object.assign(CURRICULUM, {
     check: [
       '后端稿：技术选型、分层结构、踩过什么 bug、怎么排查的',
       '自动化稿：为什么这么设计脚本、异常场景怎么覆盖、Allure 报告有什么用、token 过期怎么处理',
-      '每份能在 5 分钟内讲完，对着念一遍掐时间',
+      '每份 3 分钟讲完，对着念一遍掐时间',
     ],
   },
 
@@ -342,7 +343,7 @@ Object.assign(CURRICULUM, {
     ],
     check: [
       '一页纸，项目经历写清技术栈 + 你做的事 + 可验证的结果',
-      '每个 Gitee 仓库都有 README，写清怎么跑起来',
+      '每个仓库都有 README，写清怎么跑、怎么测',
       '仓库里没有垃圾文件（IDE 配置、target、随手写的测试类）',
       '至少找一个人帮你看一遍简历',
     ],
@@ -378,17 +379,18 @@ Object.assign(CURRICULUM, {
       '自问自答练过 20 个常见问题',
       '被问到不会的，能说出思路和你会怎么查，而不是沉默',
       '对着简历里的每一行都能展开讲 2 分钟',
+      '每周至少做 1 次模拟面试（自己练或找朋友 mock）',
     ],
   },
 
   's5:3': {
-    title: '投递（一批 30-50 家）',
+    title: '投递（两批：1/4 第一批 + 2/1 第二批）',
     res: [
       { k: 'practice', tag: '必做', name: '三个渠道：牛客职位搜索 / BOSS直聘 / 实习僧' },
       { k: 'practice', tag: '必做', name: '关键词：接口自动化测试、测试开发、QA 自动化' },
     ],
     check: [
-      '一批投满 30 家以上，全部记进投递记录',
+      '第一批 1/4 起投小公司 / 日常实习（练面试、拿反馈）；第二批 2/1 起投 30–50 家，全部记进投递记录',
       '每天固定一个时段投递和跟进，不是想投才投',
       '每周跟进一次没有回音的岗位',
       '专升本的现实：投递量是变量，数量要够',
